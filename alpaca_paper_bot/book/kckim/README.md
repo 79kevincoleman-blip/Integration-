@@ -1,15 +1,16 @@
 # KCkim (separate Alpaca PAPER bot)
-2026-11-30 owner: "Use [MASTER RULES] as master rule and strategy for kckim. 1000.00 is starting balance."
-Owner: KCkim makes the final call on its own on the PAPER account (no confirmation). Switched without a backtest.
+Rules = owner's 00-MASTER-RULES.md, version updated 2026-11-30 (Google Drive). Owner 2026-11-30: "Use the newer
+version of 00master rule for kckim runs". $1,000 start. KCkim makes the final call on PAPER (no confirmation).
 Full rules: top of bot/kckim_live.py. Summary:
-- BUY (yesterday's completed daily bar, all true): close within 20% of its own 1-year low; fall slowing
-  (20-day slope rising); 2 higher lows + 2 higher highs; bounced >= 20% from similar lows before;
-  20-day avg volume >= 300k sh and >= $1M/day; under $5: no new 52-week low in 5 days; NOT a new 20-day high; price <= $60.
-- STOP = last swing low - 0.1 ATR (skip if > 3 ATR or > 30% away). TARGET = 2 x risk (2:1).
-- SIZE: risk 5% of balance; each buy <= 25% of balance; never more than KCkim cash; whole shares.
-- Max 12 positions, max 2 new buys/day. LIMIT orders only (buy limit = yesterday's close +1%).
-- SELL: stop, target, or 3 consecutive lower daily highs (limit sell at yesterday's close -3%).
-- Reputation: Claude adds news/filings/market-cap notes to each buy push (information, not a gate).
-- Own $1,000 inside the shared paper account (counts kc- orders from 2026-11-30 on). Tags kc-, kcstop-, kcexit-.
-  Runs 08:25 (buys + exits) and 11:25 (protect) ET weekdays. Skips symbols anyone else holds.
-History: 2026-11-27..30 version B (Kim signal <= $15, 50% size, tier stops, 50%-range target) - no trades filled.
+- BUY screen (yesterday's daily bar): within 20% of own 1-year low; fall slowing; 2 higher lows + 2 higher highs
+  (first day); bounced >= 20% from similar lows before; avg volume >= 1M shares; under $5 no new 52-week low in 5 days;
+  not a new 20-day high; price <= $60.
+- STOP per stock: entry - 2 ATR14, or latest higher low - 0.5 ATR if higher, never closer than 1 ATR.
+  > 15% below entry = skip. Stop is a STOP-LIMIT (limit 1.5% under the trigger).
+- TARGET: >= 2:1. Nearest resistance (swing high) below the 2:1 level = skip; else target = that resistance.
+- SIZE: shares = 5% of balance / (entry - stop + spread); <= 25% of balance per buy; never more than cash.
+- Max 12 positions, 2 new buys/day. LIMIT buy at the ask; spread <= 1.5% (<= 3% under $5).
+- Buys only 09:45-15:50 ET. SELL: stop, target, or 3 lower daily highs in a row (limit at prior close -3%).
+- Reputation: Claude adds market cap/news/filings/analyst notes to each buy push (information only).
+- Own $1,000 (kc- orders filled after 2026-11-30 20:00 UTC). Runs 09:52 (exits + buys) and 11:25 ET weekdays.
+History: 11-27..30 version B (no fills); 11-30 master rules 11-27 version (no fills).
