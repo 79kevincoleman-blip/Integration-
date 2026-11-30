@@ -201,17 +201,21 @@ def main(dry_run, trial=False):
         return log
     n_open = len(held) + len(pending)
     taken = {p["symbol"] for p in positions} | {o["symbol"] for o in open_orders if o["side"] == "buy"}
-    picks = []
+    picks, why = [], {}
     for sym in universe:
         b = data.get(sym) or []
         if sym == "SPY" or not b or b[-1]["d"] != last_session:
+            why["no data"] = why.get("no data", 0) + 1
             continue
-        stop, _ = screen(b)
+        stop, reason = screen(b)
+        if reason:
+            why[reason] = why.get(reason, 0) + 1
         if stop:
             lo = min(x["l"] for x in b[-252:])
             picks.append((b[-1]["c"] / lo, sym, b[-1]["c"], stop))
     picks.sort()
     log["kckim_signals"] = [s for _, s, _, _ in picks]
+    log["screened"] = {"symbols": len(universe), "rejected_by": why}
     new = 0
     for _, sym, ref, stop in picks:
         if sym in taken:
