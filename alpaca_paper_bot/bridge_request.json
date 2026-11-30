@@ -1,1 +1,1 @@
-[{"action":"orders","status":"open","nonce":"2026-11-27-protect-verify"}]
+[{"action":"positions","nonce":"2026-11-30-1115-sync"},{"action":"orders","status":"closed","nonce":"2026-11-30-1115-sync"}]
