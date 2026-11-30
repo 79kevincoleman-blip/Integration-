@@ -30,3 +30,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-11-27,fills,ASTS/JOBY/PATH/PLUG,kim,,,,,FILLED at open: ASTS 25.74 JOBY 3.993 PATH 12.65 PLUG 1.15 (stops 21.74/3.18/11.36/0.81 active),,,,,
 2026-11-27,run-1115,,,,,,,no exits; no signals (Kim buys pre-market only); all stops held,,,,,
 2026-11-30,run-0815,GILD/PLUG/TGT,kim,,,,,raise-stop GILD 166.40->166.58 PLUG 0.81->0.87 TGT 161.84->162.32 (http 200); Kim paused - no buys; equity 99694.54,,,,,
+2026-11-30,run-1115,,kim,,,,,no exits; Kim buys pre-market only; 10 positions held (ASTS +587 DLTR -335 PATH -267 TGT -216 PLUG -190 GILD -124); equity 99225.99,,,,,
