@@ -29,7 +29,7 @@ import strategy_v43  # noqa: E402  (owner 2026-11-24: switch to C_slots sizing)
 import kim_live as KL  # noqa: E402  (owner 2026-11-25: Kim-daily replaces v4.3 for NEW entries)
 from kim_backtest import UNIVERSE as KIM_UNI  # noqa: E402
 ENTRIES = "kim"
-KIM_PAUSED = True  # owner 2026-11-27 "Pause Kim for now": no new buys; existing positions keep stops/exits  # v4.3 positions (tag v42-) are still managed to exit; no new v4.3 entries
+KIM_PAUSED = False  # owner 2026-11-30 "Un pause Kim" (was paused 2026-11-27)
 
 PAPER = "https://paper-api.alpaca.markets"
 DATA = "https://data.alpaca.markets"
