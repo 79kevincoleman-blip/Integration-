@@ -24,6 +24,7 @@ Read this first when resuming. Owner: repo 79kevincoleman-blip/Integration-, bra
 - Backtest v4 (owner outline: RS momentum pullbacks/breakouts, R-multiple or structure exits; 2026-11-19, 6y): FAIL all 4 variants; best +30% vs SPY +121%. Pullbacks negative everywhere; breakouts positive everywhere (+0.09..+0.20R). Candidate next test: breakout-only (pre-declared, post-hoc idea).
 - Backtest v4.1 PRE-REGISTERED (breakout-only, 3R, close<50d, 20d max): FAIL 3/4 checks (CI lower -0.07; only 59 trades/6y). +40% vs SPY +121%, Sharpe 1.36 vs 0.88, DD 4.8% vs 24.5%, positive both halves. Best so far. Per prereg: no more variants; owner to decide whether to paper-trade the frozen rules for more data.
 - v4.1 10-YEAR backtest (2016-26): $100k -> $134.7k (+34.7%, 3.0%/yr, DD 8.4%) vs SPY -> $386.7k (+286.7%). 2016-21 the setup lost (-0.04R); edge only 2021-26. 6y result overstated it.
+- 2026-11-30 08:25 KCkim: 0 signals, no actions. Balance $5,000, cash $5,000, 0 positions.
 - 2026-11-30 08:15 run: stops raised GILD 166.58, PLUG 0.87, TGT 162.32 (http 200). No exits, no buys (Kim paused). Equity $99,694.54, cash $47,195.89, 10 positions.
 - 2026-11-28 owner: 3-month test of Webull version B = -24.6% ($150->$113; SPY -5.4%) -> NOT written to Webull rules (reverted). backtest/results/2026-11-28_webull_3m.md.
 - 2026-11-28 (Sat) owner test: both bots dry/trial on 11-27 close OK. Kim (paused): would raise stops GILD 166.40->166.58, PLUG 0.81->0.87, TGT 161.84->162.32; no exits. KCkim: 0 signals, $5,000 cash. KCkim got a trial mode.
