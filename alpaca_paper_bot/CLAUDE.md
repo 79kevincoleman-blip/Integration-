@@ -24,6 +24,7 @@ Read this first when resuming. Owner: repo 79kevincoleman-blip/Integration-, bra
 - Backtest v4 (owner outline: RS momentum pullbacks/breakouts, R-multiple or structure exits; 2026-11-19, 6y): FAIL all 4 variants; best +30% vs SPY +121%. Pullbacks negative everywhere; breakouts positive everywhere (+0.09..+0.20R). Candidate next test: breakout-only (pre-declared, post-hoc idea).
 - Backtest v4.1 PRE-REGISTERED (breakout-only, 3R, close<50d, 20d max): FAIL 3/4 checks (CI lower -0.07; only 59 trades/6y). +40% vs SPY +121%, Sharpe 1.36 vs 0.88, DD 4.8% vs 24.5%, positive both halves. Best so far. Per prereg: no more variants; owner to decide whether to paper-trade the frozen rules for more data.
 - v4.1 10-YEAR backtest (2016-26): $100k -> $134.7k (+34.7%, 3.0%/yr, DD 8.4%) vs SPY -> $386.7k (+286.7%). 2016-21 the setup lost (-0.04R); edge only 2021-26. 6y result overstated it.
+- 2026-11-30 owner: 'Use the newer version of 00master rule for kckim runs' -> Drive 00-MASTER-RULES.md (updated 2026-11-30). KCkim: stop = entry-2ATR14 or higher low-0.5ATR (>=1ATR away), >15% = skip; target >= 2:1, resistance below 2:1 = skip, else target = resistance; shares = 5% risk/(entry-stop+spread); buy limit at ask; spread <=1.5% (<=3% under $5); avg vol >= 1M; buys only 09:45-15:50 ET; stop-limit exits (limit 1.5% under). Buy cid kc-SYM-DATE-s<c>-t<c>. Mock tests OK; real dry trial: 365 screened, 0 signals. KCkim trigger moved 08:25 -> 09:52 ET (trig_01Uc5xohUzviPJbZdxi5SMMa).
 - 2026-11-30 11:15 run: no exits/signals, no fills. Equity $99,225.99; 10 positions all held.
 - 2026-11-30 owner: KCkim -> MASTER RULES (uploaded MASTER-RULES.md), $1,000 start, LIVE without backtest (owner choice), KCkim decides alone on paper. bot/kckim_live.py rewritten: structure S2 screen (near 1y low, slowing, 2HL+2HH) + own-history bounce + volume/penny filters + no 20d high + <=$60; stop swing low-0.1ATR (<=3ATR, <=30%); 2R target; 5% risk, 25% cap, 12 pos, 2 new/day; LIMIT orders; exit 3 lower highs. Book counts kc- orders after 2026-11-30T20:00Z. Mock tests OK; dry trial on 11-27 close: 365 screened, 0 signals (262 > $60). Triggers 08:25/11:25 updated (gh api; reputation notes in push).
 - 2026-11-30 owner asked to REPLACE KCkim buy signal (below 20d avg + 1-day down + 15-min L1>L2>L3<L4); owner chose test first. 3-month test FAIL: $5k->$2,296 (-54%), $150->$73 (-51%), 2/9 closed wins, SPY -4.9%. NOT deployed; no new run times. backtest/results/2026-11-30_kckim_15m.md.
@@ -95,7 +96,7 @@ Read this first when resuming. Owner: repo 79kevincoleman-blip/Integration-, bra
 - trig_01GLVo6nSf2d7TTHa93fPb2R  11:15  fills/positions check (read-only)
 - trig_01DjiAsqLDt66HZYq2QgYJDQ  13:00  fills/positions check (read-only)
 - trig_01T7CadfzyK4SWSSReYDM6Ws  16:00  close recap + push
-- trig_01Uc5xohUzviPJbZdxi5SMMa  08:25  KCkim run (separate bot)
+- trig_01Uc5xohUzviPJbZdxi5SMMa  09:52  KCkim run (exits + buys; separate bot)
 - trig_01G7FvtbpLbEp1AXYsunKLSh  11:25  KCkim stop check
 
 - 11-19 Owner added a TEMPORARY reversal-setup trial (from the Webull risk-sheet work on branch
