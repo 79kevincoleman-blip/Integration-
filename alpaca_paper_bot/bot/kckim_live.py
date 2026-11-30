@@ -5,7 +5,10 @@ Rules (backtest/webull_rules_backtest.py, variant W_stop_only):
   Buy at the open (market order, pre-market run only).
 - Size: each position up to 50% of KCkim's own balance; KCkim never spends more than KCkim's own cash. Whole shares.
 - Stop (fixed, never moved): by entry price tier: <= $5 -> 50% below entry; $5.01-$10 -> 25%; $10.01-$15 -> 20%.
-- Exit: the stop, or after 60 trading days (market sell at the next pre-market run).
+- Exit: the stop, the PROFIT TARGET, or after 60 trading days (market sell at the next pre-market run).
+- Profit target (owner 2026-11-30, live without a backtest - owner's choice): fill price + 50% of the drop range,
+  range = 20-day high at the downtrend event - lowest low since the event (at the signal). Sell all at the target.
+  Range is stored in the buy's client_order_id (kc-SYM-YYYYMMDD-r<cents>); stop + target are one GTC OCO order.
 KCkim balance: its own $5,000 inside the shared paper account. Balance = $5,000 + realized P&L of its closed trades
 + unrealized P&L of its open ones. Everything it places is tagged: kc- (buys), kcstop- (stops), kcexit- (time exits).
 Overlap: Alpaca holds one position per symbol, so KCkim skips any symbol already held or being bought by anyone
@@ -28,6 +31,26 @@ START, POS_CAP, MAX_PRICE, MAX_HOLD, TAG = 5000.0, 0.50, 15.0, 60, "kc"
 
 def tier_stop(px):
     return round(px * (0.50 if px <= 5 else 0.75 if px <= 10 else 0.80), 2)
+
+
+def drop_range(b):
+    """20-day high at the latest downtrend event (within the last 10 bars) minus the lowest low since it."""
+    k = KL.kd.ind(b)
+    n = len(b) - 1
+    ev = [e for e in KL.kd.events(b, k) if n - 10 <= e["i"] < n]
+    if not ev:
+        return None
+    i = ev[-1]["i"]
+    hi = max(x["h"] for x in b[max(0, i - 19):i + 1])
+    lo = min(x["l"] for x in b[i:n + 1])
+    return round(hi - lo, 2) if hi > lo else None
+
+
+def range_of(cid):
+    try:
+        return int(cid.rsplit("-r", 1)[1]) / 100 if "-r" in cid else None
+    except ValueError:
+        return None
 
 
 def flat(orders):
@@ -101,17 +124,26 @@ def main(dry_run, trial=False):
                     "time_in_force": "day", "client_order_id": f"kcexit-{sym}-{today.replace('-', '')}"})
             log["actions"].append(act)
             continue
-        gtc = [o for o in mine if o.get("type") == "stop" and o.get("time_in_force") == "gtc"]
-        if gtc:
+        rng = range_of(b.get("client_order_id") or "")
+        target = round(px + 0.5 * rng, 2) if rng else None
+        legs = list(flat(mine))
+        has_stop = any(o.get("type") == "stop" and o.get("time_in_force") == "gtc" for o in legs)
+        has_tgt = any(o.get("type") == "limit" and o.get("time_in_force") == "gtc" for o in legs)
+        if has_stop and (has_tgt or not target):
             continue
-        act = {"type": "protect", "bot": "kckim", "symbol": sym, "stop": stop, "replaced": [o["id"] for o in mine]}
+        act = {"type": "protect", "bot": "kckim", "symbol": sym, "stop": stop, "target": target,
+               "replaced": [o["id"] for o in mine]}
+        qty = str(abs(int(float(p["qty"]))))
+        cid = f"kcstop-{sym}-{today.replace('-', '')}"
+        order = ({"symbol": sym, "qty": qty, "side": "sell", "type": "limit", "limit_price": str(target),
+                  "time_in_force": "gtc", "order_class": "oco", "stop_loss": {"stop_price": str(stop)},
+                  "client_order_id": cid} if target else
+                 {"symbol": sym, "qty": qty, "side": "sell", "type": "stop", "stop_price": str(stop),
+                  "time_in_force": "gtc", "client_order_id": cid})
         if not dry_run:
-            for o in mine:  # the entry's DAY stop leg -> replace with the fixed GTC tier stop
+            for o in mine:  # the entry's DAY stop leg -> replace with the GTC stop (+ target as one OCO)
                 api(PAPER, "DELETE", f"/v2/orders/{o['id']}")
-            act["http"], res = api(PAPER, "POST", "/v2/orders", {
-                "symbol": sym, "qty": str(abs(int(float(p["qty"])))), "side": "sell", "type": "stop",
-                "stop_price": str(stop), "time_in_force": "gtc",
-                "client_order_id": f"kcstop-{sym}-{today.replace('-', '')}"})
+            act["http"], res = api(PAPER, "POST", "/v2/orders", order)
             if act["http"] != 200:
                 act["result"] = res
         log["actions"].append(act)
@@ -131,9 +163,9 @@ def main(dry_run, trial=False):
         if not b or b[-1]["c"] > MAX_PRICE:
             continue
         if KL.signal(b):
-            picks.append((sym, b[-1]["c"]))
-    log["kckim_signals"] = [s for s, _ in picks]
-    for sym, ref in picks:
+            picks.append((sym, b[-1]["c"], drop_range(b)))
+    log["kckim_signals"] = [s for s, _, _ in picks]
+    for sym, ref, rng in picks:
         if sym in taken:
             log["notes"].append(f"{sym}: KCkim signal but symbol already held/being bought (overlap) - skipped")
             continue
@@ -144,9 +176,9 @@ def main(dry_run, trial=False):
         stop = tier_stop(ref)
         order = {"symbol": sym, "qty": str(qty), "side": "buy", "type": "market", "time_in_force": "day",
                  "order_class": "oto", "stop_loss": {"stop_price": str(stop)},
-                 "client_order_id": f"{TAG}-{sym}-{today.replace('-', '')}"}
+                 "client_order_id": f"{TAG}-{sym}-{today.replace('-', '')}" + (f"-r{int(round(rng * 100))}" if rng else "")}
         act = {"type": "entry", "bot": "kckim", "symbol": sym, "qty": qty, "ref_close": ref, "stop_est": stop,
-               "cost_est": round(qty * ref, 2)}
+               "range": rng, "target_est": round(ref + 0.5 * rng, 2) if rng else None, "cost_est": round(qty * ref, 2)}
         if not dry_run:
             act["http"], res = api(PAPER, "POST", "/v2/orders", order)
             act["order_id"] = res.get("id") if isinstance(res, dict) else res
