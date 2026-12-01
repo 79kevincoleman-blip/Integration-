@@ -24,6 +24,7 @@ Read this first when resuming. Owner: repo 79kevincoleman-blip/Integration-, bra
 - Backtest v4 (owner outline: RS momentum pullbacks/breakouts, R-multiple or structure exits; 2026-11-19, 6y): FAIL all 4 variants; best +30% vs SPY +121%. Pullbacks negative everywhere; breakouts positive everywhere (+0.09..+0.20R). Candidate next test: breakout-only (pre-declared, post-hoc idea).
 - Backtest v4.1 PRE-REGISTERED (breakout-only, 3R, close<50d, 20d max): FAIL 3/4 checks (CI lower -0.07; only 59 trades/6y). +40% vs SPY +121%, Sharpe 1.36 vs 0.88, DD 4.8% vs 24.5%, positive both halves. Best so far. Per prereg: no more variants; owner to decide whether to paper-trade the frozen rules for more data.
 - v4.1 10-YEAR backtest (2016-26): $100k -> $134.7k (+34.7%, 3.0%/yr, DD 8.4%) vs SPY -> $386.7k (+286.7%). 2016-21 the setup lost (-0.04R); edge only 2021-26. 6y result overstated it.
+- 2026-12-01 CLOSE: equity $99,447.15 (day +$526; -0.55% since start vs SPY +3.26% since 11-19). 11 open: ASTS +$673, AFRM +$201, JOBY +$100, PLUG +$29, MARA +$17; DLTR -$609, TGT -$300, PATH -$239, GILD -$197. Closed 1 (HPQ -0.43R). Live entries 9/30. KCkim $1,000, 0 positions.
 - 2026-12-01 13:00 run: no exits/signals. AFRM fill confirmed 84 @ 63.4521. Equity $99,407.07; 11 positions.
 - 2026-12-01 11:15 run: AFRM FILLED 84 @ ~63.45; GTC stop 54.19 placed (http 200). No exits. Equity $99,289.69; 11 positions (8 Kim + 3 manual).
 - 2026-12-01 09:52 KCkim (master rules): 0 signals, no actions. $1,000 cash.
