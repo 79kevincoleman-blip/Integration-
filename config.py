@@ -5,8 +5,8 @@ PAPER_BASE_URL = "https://paper-api.alpaca.markets"
 DATA_BASE_URL = "https://data.alpaca.markets"
 
 # The Alpaca paper account usually starts with ~$100,000 of fake money.
-# The bot pretends it only has this much, so sizing matches the $5,000 plan.
-VIRTUAL_CAPITAL = 5000.0
+# The bot pretends it only has this much, so sizing matches the $1,000 plan.
+VIRTUAL_CAPITAL = 1000.0
 
 # Risk rules (mirror risk-rules.md)
 NORMAL_POSITION_PCT = 0.15
@@ -14,7 +14,7 @@ MAX_DIP_POSITION_PCT = 0.30
 MAX_POSITIONS = 8
 MIN_CASH_PCT = 0.10
 MAX_RISK_PER_TRADE_PCT = 0.02
-PAUSE_DRAWDOWN_PCT = 0.30
+PAUSE_DRAWDOWN_PCT = 0.25
 
 
 def get_keys():
