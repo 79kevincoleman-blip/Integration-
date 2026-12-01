@@ -24,6 +24,7 @@ Read this first when resuming. Owner: repo 79kevincoleman-blip/Integration-, bra
 - Backtest v4 (owner outline: RS momentum pullbacks/breakouts, R-multiple or structure exits; 2026-11-19, 6y): FAIL all 4 variants; best +30% vs SPY +121%. Pullbacks negative everywhere; breakouts positive everywhere (+0.09..+0.20R). Candidate next test: breakout-only (pre-declared, post-hoc idea).
 - Backtest v4.1 PRE-REGISTERED (breakout-only, 3R, close<50d, 20d max): FAIL 3/4 checks (CI lower -0.07; only 59 trades/6y). +40% vs SPY +121%, Sharpe 1.36 vs 0.88, DD 4.8% vs 24.5%, positive both halves. Best so far. Per prereg: no more variants; owner to decide whether to paper-trade the frozen rules for more data.
 - v4.1 10-YEAR backtest (2016-26): $100k -> $134.7k (+34.7%, 3.0%/yr, DD 8.4%) vs SPY -> $386.7k (+286.7%). 2016-21 the setup lost (-0.04R); edge only 2021-26. 6y result overstated it.
+- 2026-12-01 13:00 run: no exits/signals. AFRM fill confirmed 84 @ 63.4521. Equity $99,407.07; 11 positions.
 - 2026-12-01 11:15 run: AFRM FILLED 84 @ ~63.45; GTC stop 54.19 placed (http 200). No exits. Equity $99,289.69; 11 positions (8 Kim + 3 manual).
 - 2026-12-01 09:52 KCkim (master rules): 0 signals, no actions. $1,000 cash.
 - 2026-12-01 08:15 run: KIM ENTRY AFRM 84 sh market OTO stop 54.19 (ref 63.02, ~$742 risk, $5,294). 14 Kim signals on 11-30 close; 13 skipped by 8-position cap (AI BA BBAI C CAT DVN GOOGL KLAC MPC NFLX QBTS ROK WDC). Stops raised DLTR 141.02, GILD 166.70, TGT 162.67. Equity $99,023.

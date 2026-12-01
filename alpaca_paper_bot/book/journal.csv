@@ -35,3 +35,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-01,run-0815,AFRM,kim,63.02,54.19,,84,ENTRY market OTO at open (est risk $742; notional $5294); 14 Kim signals - 13 skipped (8 Kim positions max): AI BA BBAI C CAT DVN GOOGL KLAC MPC NFLX QBTS ROK WDC,,,,,
 2026-12-01,run-0815,DLTR/GILD/TGT,kim,,,,,raise-stop DLTR 140.92->141.02 GILD 166.58->166.70 TGT 162.32->162.67 (http 200),,,,,
 2026-12-01,run-1115,AFRM,kim,63.45,54.19,,84,FILLED at open ~63.45 (cash -5329.98); day stop replaced by GTC stop 54.19 (http 200); equity 99289.69; 11 positions,,,,,
+2026-12-01,run-1300,,kim,,,,,no exits/signals; AFRM fill confirmed 84 @ 63.4521; equity 99407.07; 11 positions,,,,,
