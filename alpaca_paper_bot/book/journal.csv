@@ -38,3 +38,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-01,run-1300,,kim,,,,,no exits/signals; AFRM fill confirmed 84 @ 63.4521; equity 99407.07; 11 positions,,,,,
 2026-12-02,run-0815,AFRM/GILD/JOBY/TGT,kim,,,,,raise-stop AFRM 54.19->56.35 GILD 166.70->167.10 JOBY 3.18->3.20 TGT 162.67->162.99 (http 200); 4 signals skipped (8-position cap): CLSK DDOG HOOD MRVL; equity 98993.87,,,,,
 2026-12-02,run-1115,,kim,,,,,no exits/signals; no fills today; equity 99455.90; 11 positions,,,,,
+2026-12-02,run-1300,,kim,,,,,no exits/signals; no fills; equity 99443.73; 11 positions,,,,,
