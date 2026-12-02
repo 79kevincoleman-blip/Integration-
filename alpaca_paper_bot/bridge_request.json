@@ -1,1 +1,1 @@
-[{"action":"account","nonce":"2026-12-01-1600"},{"action":"positions","nonce":"2026-12-01-1600"},{"action":"bars","symbol":"SPY","start":"2026-11-18","limit":20,"nonce":"2026-12-01-1600"}]
+[{"action":"positions","nonce":"2026-12-02-1115-sync"},{"action":"orders","status":"closed","nonce":"2026-12-02-1115-sync"}]
