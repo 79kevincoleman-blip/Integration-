@@ -106,6 +106,8 @@ def manage(api, PAPER, data, positions, hist, open_orders, today, dry_run, log):
             log["actions"].append(act)
             continue
         stop = round(stop, 2)
+        if any(o.get("type") == "trailing_stop" for o in mine):
+            continue  # owner 2026-12-03: a rising stock carries an Alpaca trailing stop (bot/trailing.py); leave it
         if any(o.get("type") == "limit" for o in mine):
             # adopted position still carries the old bot's take-profit/OCO orders: Kim has no profit target,
             # so cancel them and replace with Kim's stop only

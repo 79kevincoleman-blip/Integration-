@@ -26,7 +26,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "backtest"))
 import backtest_v4 as v4  # noqa: E402
 import strategy_v42  # noqa: E402,F401  (owner 2026-11-19: all 4 "more trades" changes; patches v4)
 import strategy_v43  # noqa: E402  (owner 2026-11-24: switch to C_slots sizing)
-import kim_live as KL  # noqa: E402  (owner 2026-11-25: Kim-daily replaces v4.3 for NEW entries)
+import kim_live as KL
+import trailing as TR  # noqa: E402  (owner 2026-11-25: Kim-daily replaces v4.3 for NEW entries)
 from kim_backtest import UNIVERSE as KIM_UNI  # noqa: E402
 ENTRIES = "kim"
 KIM_PAUSED = False  # owner 2026-11-30 "Un pause Kim" (was paused 2026-11-27)
@@ -144,6 +145,8 @@ def main(dry_run, trial=False, protect_only=False):
     manual = sorted(p["symbol"] for p in positions if p["symbol"] not in bot_syms | kim_syms)
     if manual:
         log["notes"].append("manual positions left alone: " + ", ".join(manual))
+    all_positions = list(positions)
+    kc_syms = {o["symbol"] for o in hist or [] if (o.get("client_order_id") or "").startswith("kc-")}
     positions = [p for p in positions if p["symbol"] in bot_syms]
     open_orders = [o for o in open_orders or [] if not (o.get("client_order_id") or "").startswith("manual-")]
     kim_universe = sorted(set(v4.NAMES) | set(KIM_UNI))
@@ -229,6 +232,10 @@ def main(dry_run, trial=False, protect_only=False):
 
     # 1d) Kim positions: momentum-fade / time exits and trailing stop (completed daily bars only)
     KL.manage(api, PAPER, data, kim_pos, hist, open_orders, today, dry_run, log)
+
+    # 1e) owner 2026-12-03: trailing stop on rising stocks (Kim + manual; KCkim keeps its own OCO)
+    exited = {a["symbol"] for a in log["actions"] if a.get("type") == "exit"}
+    TR.apply(api, PAPER, data, all_positions, kc_syms | exited, today, dry_run, log)
 
     if protect_only:
         log["notes"].append("protect-only run: no exits/entries evaluated beyond protection")
