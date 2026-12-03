@@ -41,3 +41,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-02,run-1300,,kim,,,,,no exits/signals; no fills; equity 99443.73; 11 positions,,,,,
 2026-12-03,run-0815,AFRM/ASTS/GILD/JOBY/PLUG,kim,,,,,raise-stop AFRM 56.35->57.73 ASTS 21.74->25.74 (breakeven +1R) GILD 167.10->167.41 JOBY 3.20->3.21 PLUG 0.87->0.93 (http 200); no signals; equity 99182.81,,,,,
 2026-12-03,run-1115,PATH,kim,12.65,11.36,,702,EXIT stop hit,11.36,stop,-905.58,-1.00,initial stop never raised; Kim bought 11-27 and it fell straight to the stop
+2026-12-03,run-1300,,kim,,,,,no exits/signals; no new fills (PATH stop already logged); equity 99486.22; 10 positions,,,,,
