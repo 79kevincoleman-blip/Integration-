@@ -91,11 +91,11 @@
  ],
  "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
  "alpaca_paper": {
-  "as_of": "2026-12-02 close",
-  "equity": 99775.43,
-  "cash": 41865.9,
-  "day_pnl": 328.28,
-  "vs_start_pct": -0.22,
+  "as_of": "2026-12-03 close",
+  "equity": 99134.47,
+  "cash": 49840.62,
+  "day_pnl": -640.96,
+  "vs_start_pct": -0.87,
   "strategy": "Kim PAUSED for new buys (owner 11-27); 7 Kim positions managed; KCkim separate $5,000 sleeve starts 11-30",
   "kim_positions": {
    "ASTS": {
@@ -163,8 +163,8 @@
   },
   "closed_trades": 2,
   "kim_closed_trades": 0,
-  "spy_since_2026-11-19_pct": 3.21,
-  "open_positions": 11,
+  "spy_since_2026-11-19_pct": 3.24,
+  "open_positions": 10,
   "live_entries": 9,
   "closed_r": [
    -0.43,
