@@ -24,6 +24,7 @@ Read this first when resuming. Owner: repo 79kevincoleman-blip/Integration-, bra
 - Backtest v4 (owner outline: RS momentum pullbacks/breakouts, R-multiple or structure exits; 2026-11-19, 6y): FAIL all 4 variants; best +30% vs SPY +121%. Pullbacks negative everywhere; breakouts positive everywhere (+0.09..+0.20R). Candidate next test: breakout-only (pre-declared, post-hoc idea).
 - Backtest v4.1 PRE-REGISTERED (breakout-only, 3R, close<50d, 20d max): FAIL 3/4 checks (CI lower -0.07; only 59 trades/6y). +40% vs SPY +121%, Sharpe 1.36 vs 0.88, DD 4.8% vs 24.5%, positive both halves. Best so far. Per prereg: no more variants; owner to decide whether to paper-trade the frozen rules for more data.
 - v4.1 10-YEAR backtest (2016-26): $100k -> $134.7k (+34.7%, 3.0%/yr, DD 8.4%) vs SPY -> $386.7k (+286.7%). 2016-21 the setup lost (-0.04R); edge only 2021-26. 6y result overstated it.
+- 2026-12-03 08:15 run: stops raised AFRM 57.73, ASTS 25.74 (= entry, breakeven after +1R), GILD 167.41, JOBY 3.21, PLUG 0.93. No signals/exits. Equity $99,182.81.
 - 2026-12-02 CLOSE: equity $99,775.43 (day +$328; -0.22% since start vs SPY +3.21% since 11-19). 11 open: ASTS +$731, AFRM +$280, PLUG +$204, TGT +$27, MARA +$19; PATH -$555, DLTR -$374, GILD -$207, JOBY -$117. Closed 1 (HPQ -0.43R). Live entries 9/30. KCkim $1,000, 0 positions.
 - 2026-12-02 13:00 run: no exits/signals, no fills. Equity $99,443.73; 11 positions.
 - 2026-12-02 11:15 run: no exits/signals, no fills. Equity $99,455.90; 11 positions.
