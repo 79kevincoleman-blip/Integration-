@@ -43,3 +43,5 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-03,run-1115,PATH,kim,12.65,11.36,,702,EXIT stop hit,11.36,stop,-905.58,-1.00,initial stop never raised; Kim bought 11-27 and it fell straight to the stop
 2026-12-03,run-1300,,kim,,,,,no exits/signals; no new fills (PATH stop already logged); equity 99486.22; 10 positions,,,,,
 2026-12-03,trail,MARA,manual,5.09,,,15,TRAILING STOP placed 15% (2.5x ATR14 0.67 capped) start 4.96 replaced fixed stop 3.61 (http 200); ASTS kept breakeven stop 25.74 (trail would start lower),,,,,
+2026-12-04,run-0815,SLV,kim,41.53,38.47,,242,ENTRY market OTO at open (est risk $741; notional $10050),,,,,
+2026-12-04,run-0815,DLTR/GILD/JOBY/PLUG,kim,,,,,raise-stop DLTR 141.14 GILD 167.63 JOBY 3.24 PLUG 0.96 (http 200); ASTS breakeven stop kept (trail would be lower),,,,,
