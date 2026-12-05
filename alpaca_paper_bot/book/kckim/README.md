@@ -14,3 +14,4 @@ Full rules: top of bot/kckim_live.py. Summary:
 - Reputation: Claude adds market cap/news/filings/analyst notes to each buy push (information only).
 - Own $1,000 (kc- orders filled after 2026-11-30 20:00 UTC). Runs 09:52 (exits + buys) and 11:25 ET weekdays.
 History: 11-27..30 version B (no fills); 11-30 master rules 11-27 version (no fills).
+- 2026-12-05 owner: stock list widened (bot/kc_universe.py: liquid names usually <= $60, + Alpaca's top-100 most-active each run). Rules unchanged.
