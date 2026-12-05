@@ -3,8 +3,9 @@ good trailing order be and use that").
 
 Rule (Kim positions and the owner's manual positions; KCkim keeps its own stop+target OCO):
 - "On a rise" = current price >= entry + 1 x ATR14 (a real move, not one day's noise).
-- Trail distance = 2.5 x ATR14 as a % of price (Kim's own tested trail width), floored at 3% and capped at 15%
-  (owner's max-loss line). A fixed % would be too tight on PLUG/ASTS and too loose on GILD/TGT.
+- Trail distance = 2 x ATR14 as a % of price, floored at 3% and capped at 10% (owner 2026-12-05 "2 yea";
+  was 2.5 x ATR capped at 15%). A fixed % would be too tight on PLUG/ASTS and too loose on GILD/TGT.
+- An existing trailing stop that is wider than the current rule is tightened (never loosened).
 - Placed as an Alpaca GTC trailing_stop SELL order (moves up with every new high intraday, never down).
 - Only replaces the current stop when the trailing level (price x (1 - trail %)) is ABOVE it, so protection never drops.
 - Once a stock has a trailing stop, Kim's daily raise-stop leaves it alone; Kim's fade / 30-day exits still apply.
@@ -19,7 +20,7 @@ def atr14(b):
 
 
 def trail_pct(a, px):
-    return round(min(max(2.5 * a / px, 0.03), 0.15) * 100, 1)
+    return round(min(max(2.0 * a / px, 0.03), 0.10) * 100, 1)
 
 
 def apply(api, PAPER, data, positions, skip, today, dry_run, log):
@@ -31,11 +32,21 @@ def apply(api, PAPER, data, positions, skip, today, dry_run, log):
             continue
         mine = [o for o in oo if o["symbol"] == sym and o["side"] == "sell"]
         legs = mine + [l for o in mine for l in (o.get("legs") or [])]
-        if any(o.get("type") == "trailing_stop" for o in legs):
-            continue  # already trailing; Alpaca moves it
         b = [x for x in data.get(sym) or [] if x["d"] < today]
         a = atr14(b)
         px, entry = float(p.get("current_price") or 0), float(p["avg_entry_price"])
+        trails = [o for o in legs if o.get("type") == "trailing_stop"]
+        if trails:  # already trailing; tighten if the rule is now tighter, never loosen
+            t = trails[0]
+            if a and px > 0 and float(t.get("trail_percent") or 0) > trail_pct(a, px) + 0.05:
+                act = {"type": "trailing-tighten", "symbol": sym, "from_pct": float(t["trail_percent"]),
+                       "to_pct": trail_pct(a, px)}
+                if not dry_run:
+                    act["http"], res = api(PAPER, "PATCH", f"/v2/orders/{t['id']}", {"trail": str(trail_pct(a, px))})
+                    if act["http"] != 200:
+                        act["result"] = res
+                log["actions"].append(act)
+            continue
         if not a or px <= 0 or px < entry + a:
             continue
         pct = trail_pct(a, px)

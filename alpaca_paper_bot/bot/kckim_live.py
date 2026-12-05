@@ -37,6 +37,7 @@ import backtest_v4 as v4  # noqa: E402
 import strategy_v42  # noqa: E402
 from kim_backtest import UNIVERSE as KIM_UNI  # noqa: E402
 import structure_backtest as SB  # noqa: E402
+from kc_universe import KC_UNI  # noqa: E402
 
 START, TAG = 1000.0, "kc"
 RISK, POS_CAP, MAX_POS, MAX_NEW, MAX_PRICE, RR = 0.05, 0.25, 12, 2, 60.0, 2.0
@@ -129,6 +130,15 @@ def quotes(syms):
     return out
 
 
+def most_active():
+    """Owner 2026-12-05: add Alpaca's top-100 most-active stocks (by volume) to what KCkim looks at."""
+    try:
+        s, j = api(DATA, "GET", "/v1beta1/screener/stocks/most-actives?by=volume&top=100")
+        return {x["symbol"] for x in (j or {}).get("most_actives", []) if x.get("symbol", "").isalpha()} if s == 200 else set()
+    except Exception:
+        return set()
+
+
 def stop_leg(stop):
     return {"stop_price": str(stop), "limit_price": str(round(stop * (1 - STOP_LIMIT_GAP), 2))}
 
@@ -191,7 +201,7 @@ def main(dry_run, trial=False):
                     "unrealized": round(unreal, 2), "open": sorted(held), "pending_buys": [o["symbol"] for o in pending],
                     "closed_trades": len(buys) - len(held)}
 
-    universe = sorted(set(strategy_v42.NAMES) | set(KIM_UNI) | set(SB.UNIVERSE))
+    universe = sorted(set(strategy_v42.NAMES) | set(KIM_UNI) | set(SB.UNIVERSE) | set(KC_UNI) | most_active())
     start = (date.fromisoformat(last_session) - timedelta(days=800)).isoformat()
     data = v4.fetch_alpaca(universe, start, f"{last_session}T23:00:00Z")
     data = {k: [x for x in sorted(v, key=lambda x: x["d"]) if x["d"] <= last_session] for k, v in data.items() if v}

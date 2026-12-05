@@ -1,0 +1,20 @@
+"""KCkim stock list (owner 2026-12-05 "1 yes"): liquid US stocks/ETFs that usually trade at or under $60.
+The old list was Kim's (mostly large caps): 263 of 365 were over $60, so KCkim found nothing for 5 days.
+Price (<= $60) and volume (>= 1M/day) are still checked live every run; this list only decides what gets looked at.
+Plus, each run, Alpaca's top-100 most-active stocks by volume (screener) are added."""
+KC_UNI = sorted(set("""
+F GM STLA RIVN LCID NIO LI XPEV QS CHPT RUN FCEL PLUG BE ENVX
+T VZ CMCSA WBD PARA SIRI LUMN NWSA FOXA
+BAC WFC C KEY HBAN RF CFG FITB SCHW SOFI NU HOOD AFRM UPST ALLY SYF BCS LYG ING ITUB BBD
+PFE BMY KHC KO MO CVS WBA VTRS TEVA KVUE HLN NVAX MRNA
+INTC CSCO HPE HPQ ERIC NOK SNAP PINS LYFT U PATH DOCN PTON CHWY ETSY GRAB CPNG JD BIDU PDD
+AAL JBLU CCL NCLH MGM PENN CZR DKNG
+XOM? DVN OXY HAL SLB KMI WMB CTRA APA RIG BTU PBR VALE CLF X AA FCX MP KGC B AU HL CDE AG PAAS BTG EQX IAG NEM
+PCG AES EXC PPL FE CNP NI
+AGNC NLY ARCC O VICI MPW KIM WY HST AMCR IP DOW MOS CF
+GAP KSS M AEO BBWI UAA HBI LEVI VFC NKE
+MARA RIOT CLSK WULF CIFR HUT BITF IREN CORZ
+RKLB ASTS JOBY ACHR SOUN BBAI QBTS RGTI IONQ OPEN
+TLRY CGC SNDL AMC GME BYND SPCE
+SLV GDX GDXJ XLF XLE KRE SPY
+""".replace("?", "").split()))
