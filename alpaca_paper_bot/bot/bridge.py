@@ -82,8 +82,17 @@ def run(req):
     if act == "close":
         return call(PAPER, "DELETE", "/v2/positions/" + req["symbol"])
     if act == "bars":
+        # 2026-12-05 fix: IEX-only bars were stale/wrong for thin stocks (TNMG showed a flat 2.34 for a week while
+        # the position traded 2.09). Use the full SIP feed (ending 20 min ago, the free-plan limit); IEX only as fallback.
+        from datetime import datetime, timedelta, timezone
         start = f"&start={req['start']}" if req.get("start") else ""
-        return call(DATA, "GET", f"/v2/stocks/{req['symbol']}/bars?timeframe={req.get('tf','1Day')}&limit={req.get('limit',60)}&feed=iex{start}")
+        end = (datetime.now(timezone.utc) - timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        q = f"/v2/stocks/{req['symbol']}/bars?timeframe={req.get('tf','1Day')}&limit={req.get('limit',60)}{start}"
+        s, j = call(DATA, "GET", q + f"&feed=sip&end={end}")
+        if s == 200 and (j or {}).get("bars"):
+            return s, dict(j, feed="sip")
+        s, j = call(DATA, "GET", q + "&feed=iex")
+        return s, dict(j, feed="iex") if isinstance(j, dict) else j
     raise SystemExit("unknown action " + act)
 
 
