@@ -1,0 +1,21 @@
+name: Alpaca research backtest
+on:
+  push:
+    branches: [claude/webull-paper-trading-lvj9ad]
+    paths: [alpaca_paper_bot/research/request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python alpaca_paper_bot/research/$(python -c "import json;print(json.load(open('alpaca_paper_bot/research/request.json'))['script'])")
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY || secrets.ALPACA_SECRET }}
