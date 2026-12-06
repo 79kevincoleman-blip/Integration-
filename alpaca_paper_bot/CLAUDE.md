@@ -35,6 +35,9 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   +0.189R/trade CI +0.09..+0.29, both halves +, beats baseline (+0.097R), $1k->$4,803 (21.9%/yr) vs SPY $3,261, but
   max DD 42.9% (> 30% limit). Kelly always hit the 4% cap. Not live. research/results/2026-12-06_ev_kelly.md.
 
+- 2026-12-06 run 2 (2% cap): FAIL again - max DD 36.6%; EV +0.127R barely beats baseline +0.109R; $1k->$3,739 vs SPY $3,261.
+  DD is exposure-driven (fully invested, correlated), not per-trade risk. Stopped per pre-registration. Nothing live.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
