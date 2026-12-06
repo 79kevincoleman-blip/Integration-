@@ -1,9 +1,0 @@
-date,run,symbol,action,qty,price,stop,reason,balance,cash
-2026-11-30,0825,,none,,,,no signals on 11-27 close,5000.00,5000.00
-2026-11-30,0944,,none,,,,owner run after open: no positions to manage; buys pre-market only (8:25 had 0 signals),5000.00,5000.00
-2026-11-30,1010,,none,,,,owner run after open: no positions; buys pre-market only,5000.00,5000.00
-2026-11-30,switch,,MASTER RULES,,,,owner: master rules + $1000 start; dry trial 0 signals,1000.00,1000.00
-2026-12-01,0952,,none,,,,0 signals (365 screened: 95 no stage-2 structure; 261 > $60; 9 no data),1000.00,1000.00
-2026-12-02,0952,,none,,,,0 signals (93 no stage-2; 263 > $60; 9 no data),1000.00,1000.00
-2026-12-03,0952,,none,,,,0 signals (93 no stage-2; 263 > $60; 9 no data),1000.00,1000.00
-2026-12-04,0952,,none,,,,0 signals (93 no stage-2; 263 > $60; 9 no data),1000.00,1000.00
