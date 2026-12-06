@@ -3,7 +3,7 @@
 {"action": "sell", "symbol": "F", "qty": 35}
 """
 import json, sys
-from virtual_trade import execute_virtual_buy, sell_position
+from alpaca_bot import execute_virtual_buy, sell_position
 
 req = json.load(open(sys.argv[1]))
 if req["action"] == "buy":

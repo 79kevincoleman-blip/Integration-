@@ -66,12 +66,14 @@ def calculate_position(
     open_positions_count: int,
     is_crypto: bool = False,
     low_priced_ok: bool = True,
+    max_positions: int = 20,
+    in_use: float = 0.0,
 ) -> dict:
     ok, reason = check_circuit_breaker(st)
     if not ok:
         return {"approved": False, "reason": reason}
-    if open_positions_count >= 4:
-        return {"approved": False, "reason": "Max 4 open positions reached."}
+    if open_positions_count >= max_positions:
+        return {"approved": False, "reason": f"Max {max_positions} open positions reached."}
     if entry <= stop or target <= entry:
         return {"approved": False, "reason": "Invalid stop/target levels for long setup."}
 
@@ -93,7 +95,8 @@ def calculate_position(
     else:
         pos_cap_pct = 0.35
 
-    max_notional = eq * pos_cap_pct
+    # owner 2026-12-06: "20 but can't go over balance" - all open positions together never exceed virtual equity
+    max_notional = min(eq * pos_cap_pct, max(0.0, eq - in_use))
     risk_units = max_risk_dollars / risk_per_unit
     cap_units = max_notional / entry
 

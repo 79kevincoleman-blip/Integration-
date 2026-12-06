@@ -17,7 +17,7 @@ def test_under_5_cap_20pct():
 def test_rejections():
     st = VirtualState()
     assert not calculate_position(st, 10, 9, 11, 0)["approved"]          # R:R 1.0
-    assert not calculate_position(st, 10, 9, 12, 4)["approved"]          # 4 open
+    assert not calculate_position(st, 10, 9, 12, 20)["approved"]         # 20 open (owner)
     assert not calculate_position(st, 4, 3.5, 5, 0, low_priced_ok=False)["approved"]
 
 
@@ -40,3 +40,8 @@ def test_state_roundtrip(tmp_path):
     st.realized_pnl = 25.0
     save_state(st, p)
     assert load_or_init_state(p).realized_pnl == 25.0
+
+
+def test_balance_cap_in_use():
+    r = calculate_position(VirtualState(), 10, 9, 12, 3, in_use=950.0)
+    assert r["approved"] and r["units"] == 5  # only $50 of the $1,000 left

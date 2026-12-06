@@ -19,11 +19,16 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   SLV 38.47, GILD 167.63, TGT 162.99, DLTR 141.14 (stop levels). Manual: MARA trailing 15%, SKYD 5.47, TNMG 1.69.
   Nothing raises or trails these stops any more.
 
-- 2026-12-06 owner sent virtual_trade.py (alpaca-py order module). Added as-is; virtual_ledger.py renamed virtual_risk.py
+- 2026-12-06 owner sent alpaca_bot.py (alpaca-py order module). Added as-is; virtual_ledger.py renamed virtual_risk.py
   (its import name). run_trade.py + alpaca-trade.yml run a pushed trade_request.json on PAPER. 10 tests pass.
   Open issues told to owner: (1) MAX_OPEN_POSITIONS=1 counts ALL 11 account positions -> every buy blocked;
   (2) buys place no stop/target order; (3) virtual_ledger.json is not saved between Actions runs; (4) realized/
   unrealized P&L and stop-outs are never written back to the ledger.
+
+- 2026-12-06 owner: order module named alpaca_bot.py (was virtual_trade.py). Owner answers: max positions "20 but can't
+  go over balance" -> MAX_OPEN_POSITIONS=20 (virtual_risk max_positions param, was hard 4) + new buys capped so own
+  positions + pending own buys <= virtual equity ($1,000 + P&L); count only own trades (tag vb-), old 11 ignored.
+  14 tests pass. Still open: no stop/target order on buys; ledger not saved between Actions runs; P&L not written back.
 
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
