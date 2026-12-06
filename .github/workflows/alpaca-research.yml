@@ -17,5 +17,6 @@ jobs:
           python-version: "3.12"
       - run: python alpaca_paper_bot/research/$(python -c "import json;print(json.load(open('alpaca_paper_bot/research/request.json'))['script'])")
         env:
+          RISK_CAP: ${{ vars.RISK_CAP_OVERRIDE || '0.02' }}
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY || secrets.ALPACA_SECRET }}

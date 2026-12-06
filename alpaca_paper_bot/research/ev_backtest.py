@@ -41,6 +41,8 @@ PLUG FCEL RUN ENPH CHPT JOBY ACHR ASTS RKLB MARA RIOT CLSK
 O VICI AGNC NLY SPG PLD AMT
 """.split()))
 START, COST, K, MIN_POOL, EV_MIN, RISK_CAP, MAX_POS, PB_DAYS = 1000.0, 0.0010, 10, 30, 0.10, 0.04, 20, 20
+# Run 2 (owner 2026-12-06 "Yes" to the one pre-declared follow-up): identical rules, risk cap 2% instead of 4%.
+RISK_CAP = float(os.environ.get("RISK_CAP", RISK_CAP))
 
 
 def fetch(symbols, start, end):
@@ -257,7 +259,7 @@ if __name__ == "__main__":
     days = sorted({x["d"] for x in data["SPY"]})
     t0, t1 = "2019-01-01", days[-1]
     mid = [d for d in days if d >= t0][len([d for d in days if d >= t0]) // 2]
-    res = {"symbols": len(data), "candidate_trades": len(cands), "window": f"{t0} to {t1}"}
+    res = {"risk_cap": RISK_CAP, "symbols": len(data), "candidate_trades": len(cands), "window": f"{t0} to {t1}"}
     for mode in ("ev", "base"):
         taken, curve = simulate([c for c in cands], closes, [d for d in days if d >= t0], mode)
         res[mode] = {"full": summary(taken, curve, data["SPY"], t0, t1),
