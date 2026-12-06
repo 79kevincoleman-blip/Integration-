@@ -99,6 +99,8 @@ def trade(b, i, atr):
         return None
     e = b[i + 1]["o"]
     a = atr[i]
+    if not a or a <= 0 or e <= 0:
+        return None  # data guard: no price movement (halted/flat bars) -> no stop distance
     stop, tgt = e - 2 * a, e + 4 * a
     if stop <= 0:
         return None
