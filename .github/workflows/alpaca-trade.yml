@@ -1,0 +1,23 @@
+name: Alpaca paper trade
+on:
+  push:
+    branches: [claude/webull-paper-trading-lvj9ad]
+    paths: [alpaca_paper_bot/trade_request.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install alpaca-py
+      - run: |
+          if grep -q '"action": "none"' alpaca_paper_bot/trade_request.json; then echo "no trade requested"; exit 0; fi
+          cd alpaca_paper_bot && PYTHONPATH=. python run_trade.py trade_request.json
+        env:
+          APCA_API_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY || secrets.ALPACA_SECRET }}

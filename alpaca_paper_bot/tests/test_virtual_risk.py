@@ -1,6 +1,6 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from virtual_ledger import VirtualState, calculate_position, load_or_init_state, save_state
+from virtual_risk import VirtualState, calculate_position, load_or_init_state, save_state
 
 
 def test_sizing_risk_capped():

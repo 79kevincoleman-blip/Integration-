@@ -19,6 +19,12 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   SLV 38.47, GILD 167.63, TGT 162.99, DLTR 141.14 (stop levels). Manual: MARA trailing 15%, SKYD 5.47, TNMG 1.69.
   Nothing raises or trails these stops any more.
 
+- 2026-12-06 owner sent virtual_trade.py (alpaca-py order module). Added as-is; virtual_ledger.py renamed virtual_risk.py
+  (its import name). run_trade.py + alpaca-trade.yml run a pushed trade_request.json on PAPER. 10 tests pass.
+  Open issues told to owner: (1) MAX_OPEN_POSITIONS=1 counts ALL 11 account positions -> every buy blocked;
+  (2) buys place no stop/target order; (3) virtual_ledger.json is not saved between Actions runs; (4) realized/
+  unrealized P&L and stop-outs are never written back to the ledger.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
