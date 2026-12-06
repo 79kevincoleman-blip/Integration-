@@ -30,6 +30,11 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   positions + pending own buys <= virtual equity ($1,000 + P&L); count only own trades (tag vb-), old 11 ignored.
   14 tests pass. Still open: no stop/target order on buys; ledger not saved between Actions runs; P&L not written back.
 
+- 2026-12-06 owner: "more profitable measures using complex decision making formulas" -> chose EV score + half-Kelly
+  (cap 4%) + backtest first. research/ev_backtest.py (pre-registered), alpaca-research.yml. RESULT: FAIL on drawdown only:
+  +0.189R/trade CI +0.09..+0.29, both halves +, beats baseline (+0.097R), $1k->$4,803 (21.9%/yr) vs SPY $3,261, but
+  max DD 42.9% (> 30% limit). Kelly always hit the 4% cap. Not live. research/results/2026-12-06_ev_kelly.md.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
