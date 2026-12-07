@@ -1,0 +1,150 @@
+{
+ "symbols": 13,
+ "candidate_trades": 6625,
+ "window": "2025-01-01 to 2026-12-04 15:45",
+ "ev": {
+  "full": {
+   "trades": 249,
+   "win_pct": 49.8,
+   "avg_r": 0.114,
+   "ci95": [
+    -0.026,
+    0.255
+   ],
+   "start_usd": 994.8,
+   "end_usd": 1096.16,
+   "return_pct": 10.2,
+   "cagr_pct": 5.2,
+   "max_dd_pct": 2.6,
+   "spy_return_pct": -15.8,
+   "by_setup": {
+    "PB": -0.201,
+    "BO": 0.171,
+    "RV": 0.0
+   },
+   "by_setup_n": {
+    "PB": 38,
+    "BO": 211,
+    "RV": 0
+   }
+  },
+  "half1": {
+   "trades": 249,
+   "win_pct": 49.8,
+   "avg_r": 0.114,
+   "ci95": [
+    -0.026,
+    0.255
+   ],
+   "start_usd": 994.8,
+   "end_usd": 1096.16,
+   "return_pct": 10.2,
+   "cagr_pct": 10.6,
+   "max_dd_pct": 2.6,
+   "spy_return_pct": 2.8,
+   "by_setup": {
+    "PB": -0.201,
+    "BO": 0.171,
+    "RV": 0.0
+   },
+   "by_setup_n": {
+    "PB": 38,
+    "BO": 211,
+    "RV": 0
+   }
+  },
+  "half2": {
+   "trades": 0
+  },
+  "by_exit": {
+   "stop": 72,
+   "target": 54,
+   "eod": 123
+  },
+  "trades_per_day": 1.54
+ },
+ "base": {
+  "full": {
+   "trades": 2257,
+   "win_pct": 38.5,
+   "avg_r": -0.154,
+   "ci95": [
+    -0.2,
+    -0.107
+   ],
+   "start_usd": 1014.26,
+   "end_usd": 384.46,
+   "return_pct": -62.1,
+   "cagr_pct": -39.6,
+   "max_dd_pct": 62.5,
+   "spy_return_pct": -15.8,
+   "by_setup": {
+    "PB": -0.19,
+    "BO": -0.128,
+    "RV": -0.136
+   },
+   "by_setup_n": {
+    "PB": 889,
+    "BO": 1042,
+    "RV": 326
+   }
+  },
+  "half1": {
+   "trades": 1263,
+   "win_pct": 38.6,
+   "avg_r": -0.14,
+   "ci95": [
+    -0.204,
+    -0.076
+   ],
+   "start_usd": 1014.26,
+   "end_usd": 611.79,
+   "return_pct": -39.7,
+   "cagr_pct": -40.9,
+   "max_dd_pct": 40.3,
+   "spy_return_pct": 2.8,
+   "by_setup": {
+    "PB": -0.192,
+    "BO": -0.078,
+    "RV": -0.2
+   },
+   "by_setup_n": {
+    "PB": 508,
+    "BO": 588,
+    "RV": 167
+   }
+  },
+  "half2": {
+   "trades": 1000,
+   "win_pct": 38.4,
+   "avg_r": -0.17,
+   "ci95": [
+    -0.238,
+    -0.101
+   ],
+   "start_usd": 611.79,
+   "end_usd": 384.46,
+   "return_pct": -37.2,
+   "cagr_pct": -38.3,
+   "max_dd_pct": 37.4,
+   "spy_return_pct": -18.1,
+   "by_setup": {
+    "PB": -0.182,
+    "BO": -0.195,
+    "RV": -0.068
+   },
+   "by_setup_n": {
+    "PB": 385,
+    "BO": 456,
+    "RV": 159
+   }
+  },
+  "by_exit": {
+   "stop": 929,
+   "target": 385,
+   "eod": 943
+  },
+  "trades_per_day": 4.53
+ },
+ "PASS": false
+}
