@@ -1,1 +1,1 @@
-[{"action":"bars","symbol":"TNMG","start":"2026-11-20","limit":20,"nonce":"2026-12-05-fix"},{"action":"bars","symbol":"MARA","start":"2026-11-28","limit":20,"nonce":"2026-12-05-fix"}]
+[{"action":"account","nonce":"2026-12-07-status"},{"action":"positions","nonce":"2026-12-07-status"},{"action":"orders","status":"open","nonce":"2026-12-07-status"},{"action":"orders","status":"closed","nonce":"2026-12-07-status"}]
