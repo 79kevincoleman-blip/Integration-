@@ -38,6 +38,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-06 run 2 (2% cap): FAIL again - max DD 36.6%; EV +0.127R barely beats baseline +0.109R; $1k->$3,739 vs SPY $3,261.
   DD is exposure-driven (fully invested, correlated), not per-trade risk. Stopped per pre-registration. Nothing live.
 
+- 2026-12-07 owner: 15-min bars, windows 9:30/11:30/1:30/3:30 (2 bars each), EV formula, flat by 4:00, test first.
+  research/ev15_backtest.py. FAIL: EV 53 trades -0.091R ($1k->$963); baseline 3,480 trades -0.20R ($1k->$257, DD 76%);
+  SPY +27%. All setups negative intraday. 3rd failed 15-min test (Kim -56%, KCkim -54%). Not live.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
