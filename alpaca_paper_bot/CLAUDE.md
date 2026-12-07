@@ -42,6 +42,9 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   research/ev15_backtest.py. FAIL: EV 53 trades -0.091R ($1k->$963); baseline 3,480 trades -0.20R ($1k->$257, DD 76%);
   SPY +27%. All setups negative intraday. 3rd failed 15-min test (Kim -56%, KCkim -54%). Not live.
 
+- 2026-12-07 run 2 (hold overnight to stop/target): FAIL, worse: EV 1,346 trades -0.20R, $1k->$377, DD 62.5%.
+  Stops hit ~2x as often as targets (34% win rate vs 33% breakeven at 2:1, before costs/gaps). 15-min approach closed.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
