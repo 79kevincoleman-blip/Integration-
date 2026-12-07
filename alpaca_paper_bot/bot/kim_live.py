@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import kim_daily as kd  # noqa: E402
 
 TAG = "kd"
-RISK, CAP, MAX_POS, MAX_HOLD = kd.RISK, 0.125, kd.MAX_OPEN, 30
+RISK, CAP, MAX_POS, MAX_HOLD = kd.RISK, 0.125, 20, 30  # owner 2026-12-07: max 20 (was 8), never more than cash
 
 
 def completed(b, today):
@@ -147,8 +147,13 @@ def manage(api, PAPER, data, positions, hist, open_orders, today, dry_run, log):
             log["actions"].append(act)
 
 
-def entries(api, PAPER, data, universe, held_all, pending, n_kim, equity, cash, today, dry_run, log):
-    """Pre-market only: buy at the open (market order) with an attached stop for today (OTO); later runs make it GTC."""
+MAX_CHASE, LIMIT_SLACK = 0.03, 0.003
+
+
+def entries(api, PAPER, data, universe, held_all, pending, n_kim, equity, cash, today, dry_run, log, live=None):
+    """Pre-market: buy at the open (market OTO + day stop). Owner 2026-12-07: also every hourly run during market hours
+    (live=prices): same daily signal, LIMIT buy at live price +0.3%; skipped if the live price is at/below the stop or
+    more than 3% above the signal close (no chasing). Later runs make the stop GTC."""
     picks = []
     for sym in sorted(universe):
         if sym in held_all or sym in pending:
@@ -160,21 +165,33 @@ def entries(api, PAPER, data, universe, held_all, pending, n_kim, equity, cash, 
     log["kim_signals"] = [s for s, _, _ in picks]
     for sym, stop, ref in picks:
         if n_kim >= MAX_POS:
-            log["notes"].append(f"{sym}: Kim signal but 8 Kim positions already open")
+            log["notes"].append(f"{sym}: Kim signal but {MAX_POS} Kim positions already open")
             continue
-        rps = ref - stop
-        qty = int(min(equity * RISK / rps, equity * CAP / ref, max(cash, 0) / ref))
+        px = ref
+        if live is not None:
+            px = live.get(sym)
+            if not px:
+                log["notes"].append(f"{sym}: Kim signal but no live price")
+                continue
+            if px <= stop or px > ref * (1 + MAX_CHASE):
+                log["notes"].append(f"{sym}: Kim signal but live {px} is {'at/below stop' if px <= stop else 'more than 3% above signal close'}; skipped")
+                continue
+            px = round(px * (1 + LIMIT_SLACK), 2)
+        rps = px - stop
+        qty = int(min(equity * RISK / rps, equity * CAP / px, max(cash, 0) / px))
         if qty <= 0:
             log["notes"].append(f"{sym}: Kim signal but no buying power")
             continue
         order = {"symbol": sym, "qty": str(qty), "side": "buy", "type": "market", "time_in_force": "day",
                  "order_class": "oto", "stop_loss": {"stop_price": str(stop)},
                  "client_order_id": f"{TAG}-{sym}-{today.replace('-', '')}-s{int(round(stop * 100))}"}
+        if live is not None:
+            order.update(type="limit", limit_price=str(px))
         act = {"type": "entry", "bot": "kim", "symbol": sym, "qty": qty, "ref_close": ref, "stop": stop,
-               "risk_usd_est": round(qty * rps, 2), "notional_usd_est": round(qty * ref, 2)}
+               "risk_usd_est": round(qty * rps, 2), "notional_usd_est": round(qty * px, 2), "limit": px if live is not None else None}
         if not dry_run:
             act["http"], res = api(PAPER, "POST", "/v2/orders", order)
             act["order_id"] = res.get("id") if isinstance(res, dict) else res
         log["actions"].append(act)
-        cash -= qty * ref
+        cash -= qty * px
         n_kim += 1

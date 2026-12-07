@@ -245,14 +245,15 @@ def main(dry_run, trial=False, protect_only=False):
         opens_today = isinstance(clock, dict) and str(clock.get("next_open", ""))[:10] == today
         if KIM_PAUSED:
             log["notes"].append("KIM PAUSED by owner (2026-11-27): no new Kim buys; open Kim positions still managed (stops, exits)")
-        elif (mode != "pre-market" or not opens_today) and not trial:
-            log["notes"].append("Kim buys only in the pre-market run (signal on yesterday's close, buy at the open)")
+        elif not (mode == "market-open" or (mode == "pre-market" and opens_today)) and not trial:
+            log["notes"].append("Kim buys only pre-market or during market hours (owner 2026-12-07: hourly)")
         else:
             pending = {o["symbol"] for o in open_orders or [] if o["side"] == "buy"}
             n_kim = len(kim_pos) + sum(1 for o in open_orders or [] if o["side"] == "buy"
                                        and (o.get("client_order_id") or "").startswith(KL.TAG + "-"))
             KL.entries(api, PAPER, data, kim_universe, held_all, pending, n_kim, equity,
-                       cash - equity * v4.CASH_FLOOR, today, dry_run, log)
+                       cash - equity * v4.CASH_FLOOR, today, dry_run, log,
+                       live=live if mode == "market-open" else None)
         if not log["actions"]:
             log["notes"].append("no exits, no Kim signals")
         return log
