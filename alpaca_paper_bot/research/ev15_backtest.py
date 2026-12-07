@@ -21,7 +21,7 @@ Baseline: same mechanics, no EV filter, fixed 4% risk.
 Window: data from 2024-06-01 (builds EV tables); decisions 2025-01-01 .. last bar (~2 years).
 PASS (decided now): EV avg R 95% CI lower > 0, avg R > 0 in both halves, avg R > baseline, max drawdown < 30%.
 """
-import json, math, os, urllib.parse, urllib.request
+import json, math, os, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
@@ -48,7 +48,14 @@ def fetch15(symbols, start, end):
                 q["page_token"] = token
             r = urllib.request.Request("https://data.alpaca.markets/v2/stocks/bars?" + urllib.parse.urlencode(q),
                                        headers={"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec})
-            j = json.loads(urllib.request.urlopen(r, timeout=90).read())
+            for attempt in range(8):  # data-fetch fix: back off on HTTP 429 rate limits
+                try:
+                    j = json.loads(urllib.request.urlopen(r, timeout=90).read())
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 429 or attempt == 7:
+                        raise
+                    time.sleep(15 * (attempt + 1))
             for s, bars in (j.get("bars") or {}).items():
                 for b in bars:
                     t = datetime.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(ET)
