@@ -47,3 +47,5 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-04,run-0815,DLTR/GILD/JOBY/PLUG,kim,,,,,raise-stop DLTR 141.14 GILD 167.63 JOBY 3.24 PLUG 0.96 (http 200); ASTS breakeven stop kept (trail would be lower),,,,,
 2026-12-04,run-1115,SLV,kim,41.02,38.47,,242,FILLED at open 41.0191; day stop -> GTC stop 38.47 (http 200); equity 99321.99; 11 positions,,,,,
 2026-12-04,run-1300,,kim,,,,,no exits/signals; no new fills; equity 99157.26; 11 positions,,,,,
+2026-12-07,run-0815,INTU,kim,276.65,260.40,,44,ENTRY market OTO at open (est risk $715; notional $12173),,,,,
+2026-12-07,run-0815,AFRM/DLTR/JOBY/PLUG/TGT/MARA,kim,,,,,raise-stop AFRM 57.82 DLTR 141.32 JOBY 3.26 PLUG 0.97 TGT 163.38; MARA trailing 15%->10% (http 200),,,,,
