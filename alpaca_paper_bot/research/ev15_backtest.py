@@ -29,6 +29,10 @@ from ev_backtest import UNIVERSE, Stats, ev_kelly, summary
 
 ET = ZoneInfo("America/New_York")
 START, COST, EV_MIN, RISK_CAP, MAX_POS = 1000.0, 0.0010, 0.10, 0.04, 20
+# Run 2 (owner 2026-12-07 "rerun but hold on at end of day if no stop was reached"): no 4:00 forced exit;
+# hold through the night until stop or target; safety time exit after 10 trading days (260 bars) at that bar's close.
+HOLD_OVERNIGHT = os.environ.get("HOLD_OVERNIGHT", "1") == "1"
+MAX_BARS = 260
 WINDOW = {"09:30", "09:45", "11:30", "11:45", "13:30", "13:45", "15:30", "15:45"}
 
 
@@ -112,9 +116,12 @@ def trade(b, i, atr):
     j = i + 1
     for j in range(i + 1, len(b)):
         bar = b[j]
-        if bar["day"] != nb["day"]:
+        if not HOLD_OVERNIGHT and bar["day"] != nb["day"]:
             j -= 1
             ex, why = b[j]["c"], "eod"
+            break
+        if HOLD_OVERNIGHT and j - (i + 1) >= MAX_BARS:
+            ex, why = bar["c"], "time"
             break
         if j > i + 1 and bar["o"] <= stop:
             ex, why = bar["o"], "stop"; break
@@ -124,7 +131,7 @@ def trade(b, i, atr):
             ex, why = bar["o"], "target"; break
         if bar["h"] >= tgt:
             ex, why = tgt, "target"; break
-        if bar["hm"] == "15:45":
+        if not HOLD_OVERNIGHT and bar["hm"] == "15:45":
             ex, why = bar["c"], "eod"; break
     if ex is None:
         return None
@@ -212,7 +219,7 @@ if __name__ == "__main__":
     st = [x for x in stamps if x >= t0]
     mid = st[len(st) // 2][:10]
     spy = [{"d": x["d"][:10], "c": x["c"]} for x in data["SPY"] if x["hm"] == "15:45"]
-    res = {"symbols": len(data), "candidate_trades": len(cands), "window": f"{t0} to {st[-1]}"}
+    res = {"hold_overnight": HOLD_OVERNIGHT, "symbols": len(data), "candidate_trades": len(cands), "window": f"{t0} to {st[-1]}"}
     for mode in ("ev", "base"):
         taken, curve = simulate(cands, closes, st, mode)
         dcurve = {}
@@ -222,7 +229,7 @@ if __name__ == "__main__":
         tk = [dict(t, entry_d=t["entry_d"][:10]) for t in taken]
         res[mode] = {"full": summary(tk, dc, spy, t0, dc[-1][0]), "half1": summary(tk, dc, spy, t0, mid),
                      "half2": summary(tk, dc, spy, mid, dc[-1][0]),
-                     "by_exit": {k: sum(t["why"] == k for t in taken) for k in ("stop", "target", "eod")},
+                     "by_exit": {k: sum(t["why"] == k for t in taken) for k in ("stop", "target", "eod", "time")},
                      "trades_per_day": round(len(taken) / max(1, len({t["day"] for t in taken})), 2)}
     e, bse = res["ev"], res["base"]
     res["PASS"] = bool(e["full"].get("ci95") and e["full"]["ci95"][0] > 0 and e["half1"].get("avg_r", -1) > 0
