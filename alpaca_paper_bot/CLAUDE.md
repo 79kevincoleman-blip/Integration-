@@ -62,6 +62,9 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-07 08:15 run: KIM ENTRY INTU 44 sh market OTO stop 260.40 (~$715 risk, $12,173). Stops up AFRM 57.82, DLTR 141.32,
   JOBY 3.26, PLUG 0.97, TGT 163.38; MARA trail 15%->10% (all http 200). Equity $98,747.41.
 
+- 2026-12-07 10:02 hourly: INTU FILLED 44 @ 285.02 (gapped +3% over signal close; risk ~$1,083 vs $715 planned); GTC stop 260.40.
+  MARA (manual) SOLD 15 @ 4.782 by 10% trailing stop (-$4.62). No new signals. Equity $98,881.91; 11 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
