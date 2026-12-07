@@ -55,3 +55,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-07,run-1202,,kim,,,,,no exits/signals/fills; equity 98070.19; 11 positions,,,,,
 2026-12-07,run-1302,,kim,,,,,no exits/signals/fills; equity 97651.16; 11 positions,,,,,
 2026-12-07,run-1402,,kim,,,,,no exits/signals/fills; equity 97750.88; 11 positions,,,,,
+2026-12-07,run-1502,,kim,,,,,no exits/signals/fills; equity 97675.71; 11 positions,,,,,
