@@ -52,6 +52,13 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   KCkim triggers (trig_01Uc5xohUzviPJbZdxi5SMMa, trig_01G7FvtbpLbEp1AXYsunKLSh) stay paused. alpaca_bot.py/virtual_risk.py
   kept but idle (vb- positions would be treated as 'manual' by Kim: trailing only).
 
+- 2026-12-07 owner: "buy throughout the day if a stock is within parameters" -> answers: re-check every hour at live price,
+  max 20 Kim positions (never more than cash), hourly 10-3. kim_live.entries: in market hours LIMIT buy at live +0.3%
+  (OTO day stop, made GTC next run), skip if live <= stop or > 3% above signal close; MAX_POS 8 -> 20. live_v41 allows
+  entries pre-market AND market-open. Schedules: 08:15 (trig_01NriUq2ctyew3WhxAKn6pkZ), HOURLY 10:02-15:02
+  (trig_01GLVo6nSf2d7TTHa93fPb2R, was 11:15), 16:00 recap (trig_01T7CadfzyK4SWSSReYDM6Ws); 13:00 trigger disabled.
+  Dry run: INTU 44 sh stop 260.40 at today's open. Untested change: backtest bought only at the open, max 8.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
