@@ -65,6 +65,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-07 10:02 hourly: INTU FILLED 44 @ 285.02 (gapped +3% over signal close; risk ~$1,083 vs $715 planned); GTC stop 260.40.
   MARA (manual) SOLD 15 @ 4.782 by 10% trailing stop (-$4.62). No new signals. Equity $98,881.91; 11 positions.
 
+- 2026-12-07 11:02 hourly: no exits/signals/fills. Equity $98,276.79; 11 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.

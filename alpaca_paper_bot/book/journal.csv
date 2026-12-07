@@ -51,3 +51,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-07,run-0815,AFRM/DLTR/JOBY/PLUG/TGT/MARA,kim,,,,,raise-stop AFRM 57.82 DLTR 141.32 JOBY 3.26 PLUG 0.97 TGT 163.38; MARA trailing 15%->10% (http 200),,,,,
 2026-12-07,run-1002,INTU,kim,285.02,260.40,,44,FILLED at open 285.0218 (gap +3% over ref 276.65 -> actual risk ~$1083 not $715); day stop -> GTC 260.40 (http 200),,,,,
 2026-12-07,run-1002,MARA,manual,5.09,,,15,EXIT trailing stop (10% from HWM 5.83 -> ~5.25; opened below) filled 4.782,4.782,trailing_stop,-4.62,,manual position; trail tightened 15->10% at 08:15 then market opened lower
+2026-12-07,run-1102,,kim,,,,,no exits/signals/fills; equity 98276.79; 11 positions,,,,,
