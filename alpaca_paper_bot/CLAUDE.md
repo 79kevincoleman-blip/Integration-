@@ -45,6 +45,13 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-07 run 2 (hold overnight to stop/target): FAIL, worse: EV 1,346 trades -0.20R, $1k->$377, DD 62.5%.
   Stops hit ~2x as often as targets (34% win rate vs 33% breakeven at 2:1, before costs/gaps). 15-min approach closed.
 
+- 2026-12-07 owner: unpause -> "Restore Kim exactly as before", KCkim stays off. Restored from git (pre-reset fb58678^):
+  bot/live_v41.py, kim_live.py, trailing.py (2x ATR, cap 10%), backtest/{backtest,backtest_v4,strategy_v42,strategy_v43,
+  kim_daily,kim_backtest}.py, alpaca-live.yml, book/journal.csv + ledger.json. Dry run OK (stops AFRM/DLTR/JOBY/PLUG/TGT
+  up, MARA trail 15->10%, INTU skipped at 8-position cap). Re-enabled 08:15, 11:15, 13:00, 16:00 (prompts now use gh api).
+  KCkim triggers (trig_01Uc5xohUzviPJbZdxi5SMMa, trig_01G7FvtbpLbEp1AXYsunKLSh) stay paused. alpaca_bot.py/virtual_risk.py
+  kept but idle (vb- positions would be treated as 'manual' by Kim: trailing only).
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
