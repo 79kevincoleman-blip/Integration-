@@ -91,80 +91,80 @@
  ],
  "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
  "alpaca_paper": {
-  "as_of": "2026-12-07 close",
-  "equity": 97816.11,
-  "cash": 27444.58,
-  "day_pnl": -1184.13,
-  "vs_start_pct": -2.18,
-  "strategy": "Kim PAUSED for new buys (owner 11-27); 7 Kim positions managed; KCkim separate $5,000 sleeve starts 11-30",
+  "as_of": "2026-12-08 close",
+  "equity": 97541.27,
+  "cash": 32059.44,
+  "day_pnl": -274.84,
+  "vs_start_pct": -2.46,
+  "strategy": "Kim restored 12-07: 08:15 + hourly 10-15 intraday buys at live price, max 20 positions; KCkim off",
   "kim_positions": {
-   "ASTS": {
-    "qty": 174,
-    "entry": 25.74,
-    "stop": 21.74,
-    "upl": 201.84
-   },
-   "JOBY": {
-    "qty": 1034,
-    "entry": 3.99,
-    "stop": 3.18,
-    "upl": 79.86
-   },
-   "PATH": {
-    "qty": 702,
-    "entry": 12.65,
-    "stop": 11.36,
-    "upl": -28.08
-   },
-   "PLUG": {
-    "qty": 2921,
-    "entry": 1.15,
-    "stop": 0.81,
-    "upl": 28.33
-   },
-   "GILD": {
-    "qty": 70,
-    "entry": 177.17,
-    "stop": 166.4,
-    "upl": -11.38
-   },
-   "TGT": {
-    "qty": 68,
-    "entry": 175.69,
-    "stop": 161.84,
-    "upl": -244.06
+   "AFRM": {
+    "qty": 84,
+    "entry": 63.45,
+    "stop": 58.06,
+    "upl": 0.66
    },
    "DLTR": {
     "qty": 46,
     "entry": 155.83,
-    "stop": 140.92,
-    "upl": -314.18
+    "stop": 141.32,
+    "upl": -317.4
+   },
+   "GILD": {
+    "qty": 70,
+    "entry": 177.17,
+    "stop": 167.7,
+    "upl": -406.0
+   },
+   "INTU": {
+    "qty": 44,
+    "entry": 285.02,
+    "stop": 260.4,
+    "upl": -101.72
+   },
+   "JOBY": {
+    "qty": 1034,
+    "entry": 3.99,
+    "stop": 3.29,
+    "upl": -292.48
+   },
+   "PLUG": {
+    "qty": 2921,
+    "entry": 1.15,
+    "stop": 0.97,
+    "upl": -57.84
+   },
+   "SLV": {
+    "qty": 242,
+    "entry": 41.02,
+    "stop": 38.47,
+    "upl": -89.71
+   },
+   "TGT": {
+    "qty": 68,
+    "entry": 175.69,
+    "stop": 165.69,
+    "upl": -182.8
    }
   },
   "manual_positions": {
-   "MARA": {
-    "qty": 15,
-    "entry": 5.09,
-    "stop": 3.61,
-    "upl": 7.35
-   },
    "SKYD": {
     "qty": 15,
     "entry": 6.57,
     "stop": 5.47,
-    "upl": 1.05
+    "upl": -0.6
    },
    "TNMG": {
     "qty": 15,
     "entry": 2.51,
     "stop": 1.69,
-    "upl": -2.25
+    "upl": -8.7
    }
   },
   "closed_trades": 3,
-  "kim_closed_trades": 0,
-  "spy_since_2026-11-19_pct": 0.75,
-  "open_positions": 11,
+  "kim_closed_trades": 1,
+  "spy_since_2026-11-19_pct": 1.19,
+  "open_positions": 10,
   "live_entries": 11,
   "closed_r": [
    -0.43,
