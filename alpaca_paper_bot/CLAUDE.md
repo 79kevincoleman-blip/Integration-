@@ -85,6 +85,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-08 10:02 hourly: ASTS SOLD 174 @ 26.5223 (entry 25.74, initial stop 21.74) = +$136.12, +0.20R (first Kim winner).
   Closed: HPQ -0.43R, PATH -1.00R, ASTS +0.20R. No signals. Equity $97,932.97; 10 positions.
 
+- 2026-12-08 11:02 hourly: no exits/signals/fills. Equity $97,502.18; 10 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
