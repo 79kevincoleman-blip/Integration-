@@ -58,3 +58,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-07,run-1502,,kim,,,,,no exits/signals/fills; equity 97675.71; 11 positions,,,,,
 2026-12-08,run-0815,ASTS,kim,25.74,25.74,,174,EXIT market sell at open: momentum-fade (2 closes below EMA10 after +1R); 7 days; unrealized pre-market +$254,,momentum-fade,,,first Kim winner exit (fill pending)
 2026-12-08,run-0815,AFRM/GILD/JOBY/TGT,kim,,,,,raise-stop AFRM 58.06 GILD 167.70 JOBY 3.29 TGT 165.69 (http 200); no signals,,,,,
+2026-12-08,run-1002,ASTS,kim,25.74,21.74,,174,EXIT FILLED momentum-fade sell at open,26.5223,momentum-fade,136.12,0.20,first Kim winner; peak was ~+$970 (31.34) - fade exit gave most back

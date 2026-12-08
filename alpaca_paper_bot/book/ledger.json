@@ -161,14 +161,15 @@
     "upl": -2.25
    }
   },
-  "closed_trades": 2,
+  "closed_trades": 3,
   "kim_closed_trades": 0,
   "spy_since_2026-11-19_pct": 0.75,
   "open_positions": 11,
   "live_entries": 11,
   "closed_r": [
    -0.43,
-   -1.0
+   -1.0,
+   0.2
   ],
   "manual_closed": {
    "MARA": -4.62
