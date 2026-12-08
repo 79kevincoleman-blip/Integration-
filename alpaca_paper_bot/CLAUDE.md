@@ -79,6 +79,9 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   11 open: TGT +$205, ASTS +$202, PLUG +$30; INTU -$495 (day 1), JOBY -$372, GILD -$270, DLTR -$260, AFRM -$40, SLV -$36.
   Closed Kim/bot: HPQ -0.43R, PATH -1.00R; manual MARA -$4.62. Live entries 11/30.
 
+- 2026-12-08 08:15 run: KIM EXIT ASTS 174 market sell at open (momentum fade, 7 days, ~+$254 pre-market). Stops up AFRM 58.06,
+  GILD 167.70, JOBY 3.29, TGT 165.69. No signals. Equity $98,198.27.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
