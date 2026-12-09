@@ -70,3 +70,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-09,12:02,TNMG,manual,1.56,1.69,,15,EXITED manual stop filled 11:22 ET @ 1.56 (entry 2.51) = -14.25; no Kim exits/signals; equity 97316.34; 9 positions
 2026-12-09,13:02,hourly,none,,,,equity 97061.10; 9 positions; no exits/signals/fills
 2026-12-09,14:02,hourly,none,,,,equity 96961.24; 9 positions; no exits/signals/fills
+2026-12-09,15:02,hourly,none,,,,equity 97060.72; 9 positions; no exits/signals/fills
