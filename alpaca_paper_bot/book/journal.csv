@@ -65,3 +65,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-08,14:02,hourly,none,,,,equity 97526.28; 10 positions; no exits/signals/fills
 2026-12-08,15:02,hourly,none,,,,equity 97548.23; 10 positions; no exits/signals/fills
 2026-12-09,run-0815,AFRM/DLTR/GILD/JOBY/PLUG/TGT,kim,,,,,raise-stop AFRM 58.06->58.17 DLTR 141.32->141.64 GILD 167.70->167.81 JOBY 3.29->3.30 PLUG 0.97->0.98 TGT 165.69->165.71 (http 200); no exits; no signals; equity 97736.55
+2026-12-09,10:02,hourly,none,,,,equity 97919.69; 10 positions; no exits/signals/fills
