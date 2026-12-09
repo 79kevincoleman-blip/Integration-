@@ -91,60 +91,60 @@
  ],
  "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
  "alpaca_paper": {
-  "as_of": "2026-12-08 close",
-  "equity": 97541.27,
-  "cash": 32059.44,
-  "day_pnl": -274.84,
-  "vs_start_pct": -2.46,
+  "as_of": "2026-12-09 close",
+  "equity": 97486.34,
+  "cash": 32082.73,
+  "day_pnl": -54.93,
+  "vs_start_pct": -2.51,
   "strategy": "Kim restored 12-07: 08:15 + hourly 10-15 intraday buys at live price, max 20 positions; KCkim off",
   "kim_positions": {
    "AFRM": {
     "qty": 84,
     "entry": 63.45,
-    "stop": 58.06,
-    "upl": 0.66
+    "stop": 58.17,
+    "upl": -55.62
    },
    "DLTR": {
     "qty": 46,
     "entry": 155.83,
-    "stop": 141.32,
-    "upl": -317.4
+    "stop": 141.64,
+    "upl": -590.18
    },
    "GILD": {
     "qty": 70,
     "entry": 177.17,
-    "stop": 167.7,
-    "upl": -406.0
+    "stop": 167.81,
+    "upl": -378.7
    },
    "INTU": {
     "qty": 44,
     "entry": 285.02,
     "stop": 260.4,
-    "upl": -101.72
+    "upl": -44.96
    },
    "JOBY": {
     "qty": 1034,
     "entry": 3.99,
-    "stop": 3.29,
-    "upl": -292.48
+    "stop": 3.3,
+    "upl": -323.5
    },
    "PLUG": {
     "qty": 2921,
     "entry": 1.15,
-    "stop": 0.97,
-    "upl": -57.84
+    "stop": 0.98,
+    "upl": -175.55
    },
    "SLV": {
     "qty": 242,
     "entry": 41.02,
     "stop": 38.47,
-    "upl": -89.71
+    "upl": 343.84
    },
    "TGT": {
     "qty": 68,
     "entry": 175.69,
-    "stop": 165.69,
-    "upl": -182.8
+    "stop": 165.71,
+    "upl": -270.52
    }
   },
   "manual_positions": {
@@ -152,19 +152,13 @@
     "qty": 15,
     "entry": 6.57,
     "stop": 5.47,
-    "upl": -0.6
-   },
-   "TNMG": {
-    "qty": 15,
-    "entry": 2.51,
-    "stop": 1.69,
-    "upl": -8.7
+    "upl": -1.95
    }
   },
   "closed_trades": 3,
   "kim_closed_trades": 1,
-  "spy_since_2026-11-19_pct": 1.19,
-  "open_positions": 10,
+  "spy_since_2026-11-19_pct": 1.24,
+  "open_positions": 9,
   "live_entries": 11,
   "closed_r": [
    -0.43,
@@ -172,7 +166,8 @@
    0.2
   ],
   "manual_closed": {
-   "MARA": -4.62
+   "MARA": -4.62,
+   "TNMG": -14.25
   }
  }
 }
