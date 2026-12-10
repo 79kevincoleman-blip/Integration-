@@ -124,6 +124,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   MSTR 63 lim 70.80 stop 59.38; SOFI 620 lim 13.46 stop 12.48 (~$2,760 total risk, crypto-correlated). Stops up AFRM 58.19, GILD 167.94;
   TGT raise rejected (pre-market 165.62 < stop 165.71 -> likely stops out at open). Equity $96,637.18.
 
+- 2026-12-10 10:02 hourly: ALL 4 FILLED at/below signal (gap limit worked): SOFI 620 @ 13.33, MSTR 63 @ 68.44, HOOD 76 @ 74.11,
+  COIN 36 @ 106.19; stops made GTC. TGT STOPPED 68 @ 165.64 at 10:01 (entry 175.69, initial stop 161.45) = -$683.28, -0.70R.
+  SKYD (manual) 8.6% trailing stop placed. Closed R: -0.43, -1.00, +0.20, -0.70. Live entries 15/30. Equity $95,722.65; 12 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
