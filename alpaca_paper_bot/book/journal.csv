@@ -71,3 +71,8 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-09,13:02,hourly,none,,,,equity 97061.10; 9 positions; no exits/signals/fills
 2026-12-09,14:02,hourly,none,,,,equity 96961.24; 9 positions; no exits/signals/fills
 2026-12-09,15:02,hourly,none,,,,equity 97060.72; 9 positions; no exits/signals/fills
+2026-12-10,run-0815,COIN,kim,108.46,88.60,,36,ENTRY limit 108.46 (signal +1%) OTO at open (est risk $715; notional $3905),,,,,
+2026-12-10,run-0815,HOOD,kim,75.09,65.65,,76,ENTRY limit 75.09 (signal +1%) OTO at open (est risk $717; notional $5707),,,,,
+2026-12-10,run-0815,MSTR,kim,70.80,59.38,,63,ENTRY limit 70.80 (signal +1%) OTO at open (est risk $719; notional $4460),,,,,
+2026-12-10,run-0815,SOFI,kim,13.46,12.48,,620,ENTRY limit 13.46 (signal +1%) OTO at open (est risk $608; notional $8345),,,,,
+2026-12-10,run-0815,AFRM/GILD/TGT,kim,,,,,raise-stop AFRM 58.17->58.19 GILD 167.81->167.94 (200); TGT 165.71->165.81 REJECTED 422 (pre-market 165.62 below stop; stop 165.71 kept),,,,,

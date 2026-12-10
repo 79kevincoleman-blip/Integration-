@@ -120,6 +120,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-10 owner "Do it" -> GAP LIMIT: 08:15 pre-market Kim buys are now LIMIT at signal close +1% (day, OTO stop) instead of
   market; a bigger gap leaves it unfilled unless price comes back that day. Hourly intraday buys unchanged (live +0.3%, max 3% chase).
 
+- 2026-12-10 08:15 run: 4 KIM ENTRIES (first with gap limit): COIN 36 lim 108.46 stop 88.60; HOOD 76 lim 75.09 stop 65.65;
+  MSTR 63 lim 70.80 stop 59.38; SOFI 620 lim 13.46 stop 12.48 (~$2,760 total risk, crypto-correlated). Stops up AFRM 58.19, GILD 167.94;
+  TGT raise rejected (pre-market 165.62 < stop 165.71 -> likely stops out at open). Equity $96,637.18.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
