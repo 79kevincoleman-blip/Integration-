@@ -147,11 +147,12 @@ def manage(api, PAPER, data, positions, hist, open_orders, today, dry_run, log):
             log["actions"].append(act)
 
 
-MAX_CHASE, LIMIT_SLACK = 0.03, 0.003
+MAX_CHASE, LIMIT_SLACK, GAP_LIMIT = 0.03, 0.003, 0.01  # GAP_LIMIT: owner 2026-12-10 "Do it"
 
 
 def entries(api, PAPER, data, universe, held_all, pending, n_kim, equity, cash, today, dry_run, log, live=None):
-    """Pre-market: buy at the open (market OTO + day stop). Owner 2026-12-07: also every hourly run during market hours
+    """Pre-market: buy at the open with a LIMIT at signal close +1% (owner 2026-12-10, after INTU filled +3% over the
+    signal); a bigger gap leaves the day order unfilled unless price comes back. OTO day stop. Owner 2026-12-07: also every hourly run during market hours
     (live=prices): same daily signal, LIMIT buy at live price +0.3%; skipped if the live price is at/below the stop or
     more than 3% above the signal close (no chasing). Later runs make the stop GTC."""
     picks = []
@@ -177,6 +178,8 @@ def entries(api, PAPER, data, universe, held_all, pending, n_kim, equity, cash, 
                 log["notes"].append(f"{sym}: Kim signal but live {px} is {'at/below stop' if px <= stop else 'more than 3% above signal close'}; skipped")
                 continue
             px = round(px * (1 + LIMIT_SLACK), 2)
+        else:
+            px = round(ref * (1 + GAP_LIMIT), 2)
         rps = px - stop
         qty = int(min(equity * RISK / rps, equity * CAP / px, max(cash, 0) / px))
         if qty <= 0:
@@ -185,10 +188,9 @@ def entries(api, PAPER, data, universe, held_all, pending, n_kim, equity, cash, 
         order = {"symbol": sym, "qty": str(qty), "side": "buy", "type": "market", "time_in_force": "day",
                  "order_class": "oto", "stop_loss": {"stop_price": str(stop)},
                  "client_order_id": f"{TAG}-{sym}-{today.replace('-', '')}-s{int(round(stop * 100))}"}
-        if live is not None:
-            order.update(type="limit", limit_price=str(px))
+        order.update(type="limit", limit_price=str(px))
         act = {"type": "entry", "bot": "kim", "symbol": sym, "qty": qty, "ref_close": ref, "stop": stop,
-               "risk_usd_est": round(qty * rps, 2), "notional_usd_est": round(qty * px, 2), "limit": px if live is not None else None}
+               "risk_usd_est": round(qty * rps, 2), "notional_usd_est": round(qty * px, 2), "limit": px}
         if not dry_run:
             act["http"], res = api(PAPER, "POST", "/v2/orders", order)
             act["order_id"] = res.get("id") if isinstance(res, dict) else res
