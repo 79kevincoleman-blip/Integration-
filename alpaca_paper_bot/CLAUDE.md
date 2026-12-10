@@ -128,6 +128,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   COIN 36 @ 106.19; stops made GTC. TGT STOPPED 68 @ 165.64 at 10:01 (entry 175.69, initial stop 161.45) = -$683.28, -0.70R.
   SKYD (manual) 8.6% trailing stop placed. Closed R: -0.43, -1.00, +0.20, -0.70. Live entries 15/30. Equity $95,722.65; 12 positions.
 
+- 2026-12-10 11:02 hourly: no exits/signals/fills. Equity $94,564.23; 12 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
