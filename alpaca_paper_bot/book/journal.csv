@@ -84,3 +84,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-10,run-1002,SKYD,manual,6.91,,,15,trailing stop 8.6% placed (start 6.32; replaced stop 5.47); equity 95722.65; 12 positions,,,,,
 2026-12-10,11:02,hourly,none,,,,equity 94564.23; 12 positions; no exits/signals/fills
 2026-12-10,12:02,hourly,none,,,,equity 94981.36; 12 positions; no exits/signals/fills
+2026-12-10,13:02,hourly,none,,,,equity 94378.44; 12 positions; no exits/signals/fills
