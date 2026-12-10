@@ -91,74 +91,92 @@
  ],
  "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
  "alpaca_paper": {
-  "as_of": "2026-12-09 close",
-  "equity": 97486.34,
-  "cash": 32082.73,
-  "day_pnl": -54.93,
-  "vs_start_pct": -2.51,
-  "strategy": "Kim restored 12-07: 08:15 + hourly 10-15 intraday buys at live price, max 20 positions; KCkim off",
+  "as_of": "2026-12-10 close",
+  "equity": 94472.1,
+  "cash": 21314.49,
+  "day_pnl": -3014.24,
+  "vs_start_pct": -5.53,
+  "strategy": "Kim: 08:15 limit buys at signal +1% (gap limit 12-10) + hourly 10-15 intraday; max 20; KCkim off",
   "kim_positions": {
    "AFRM": {
     "qty": 84,
     "entry": 63.45,
-    "stop": 58.17,
-    "upl": -55.62
+    "stop": 58.19,
+    "upl": -151.38
+   },
+   "COIN": {
+    "qty": 36,
+    "entry": 106.19,
+    "stop": 88.6,
+    "upl": -214.2
    },
    "DLTR": {
     "qty": 46,
     "entry": 155.83,
     "stop": 141.64,
-    "upl": -590.18
+    "upl": -517.04
    },
    "GILD": {
     "qty": 70,
     "entry": 177.17,
-    "stop": 167.81,
-    "upl": -378.7
+    "stop": 167.94,
+    "upl": -537.6
+   },
+   "HOOD": {
+    "qty": 76,
+    "entry": 74.11,
+    "stop": 65.65,
+    "upl": -363.5
    },
    "INTU": {
     "qty": 44,
     "entry": 285.02,
     "stop": 260.4,
-    "upl": -44.96
+    "upl": -251.32
    },
    "JOBY": {
     "qty": 1034,
     "entry": 3.99,
     "stop": 3.3,
-    "upl": -323.5
+    "upl": -478.6
+   },
+   "MSTR": {
+    "qty": 63,
+    "entry": 68.44,
+    "stop": 59.38,
+    "upl": -258.3
    },
    "PLUG": {
     "qty": 2921,
     "entry": 1.15,
     "stop": 0.98,
-    "upl": -175.55
+    "upl": -235.43
    },
    "SLV": {
     "qty": 242,
     "entry": 41.02,
     "stop": 38.47,
-    "upl": 343.84
+    "upl": -403.92
    },
-   "TGT": {
-    "qty": 68,
-    "entry": 175.69,
-    "stop": 165.71,
-    "upl": -270.52
+   "SOFI": {
+    "qty": 620,
+    "entry": 13.33,
+    "stop": 12.48,
+    "upl": -421.6
    }
   },
   "manual_positions": {
    "SKYD": {
     "qty": 15,
     "entry": 6.57,
-    "stop": 5.47,
-    "upl": -1.95
+    "stop": "trail 8.5%",
+    "upl": 4.8
    }
   },
   "closed_trades": 4,
   "kim_closed_trades": 2,
-  "spy_since_2026-11-19_pct": 1.24,
-  "open_positions": 9,
+  "spy_since_2026-11-19_pct": -1.69,
+  "open_positions": 12,
   "live_entries": 15,
   "closed_r": [
    -0.43,
