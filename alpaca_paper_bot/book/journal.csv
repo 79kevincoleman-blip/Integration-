@@ -100,3 +100,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-11,exit-owner,MSTR,kim,63.1462,59.38,,63,SOLD at open (owner 'sell the losers') entry 68.44 = -333.51 = -0.58R,,,,,
 2026-12-11,exit-owner,SOFI,kim,12.7271,12.48,,620,SOLD at open (owner 'sell the losers') entry 13.33 = -373.82 = -0.71R,,,,,
 2026-12-11,10:02,hourly,none,,,,equity 94315.12; 1 positions; no exits/signals/fills
+2026-12-11,11:02,hourly,none,,,,equity 94314.67; 1 positions; no exits/signals/fills
