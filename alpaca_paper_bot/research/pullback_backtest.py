@@ -14,7 +14,7 @@ return/maxDD better than SPY buy-and-hold; PB_prob avg R > PB_all avg R; >= 100 
 If PASS -> shown to owner for go/no-go (new strategy: not auto-live).
 """
 import json, math, os, statistics, sys
-from datetime import date
+from datetime import date, timedelta
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -195,8 +195,8 @@ def stats(name, taken, curve, start_eq=100000.0):
 def main():
     sector = {s: sec for s, sec in strategy_v42.NAMES.items() if not sec.startswith("etf")}
     syms = sorted(sector)
-    end = date.today().isoformat()
-    data = bars(syms + ["SPY"], "2016-01-01", end, "all")
+    end = (date.today() - timedelta(days=1)).isoformat()
+    data = bars(syms + ["SPY"], "2016-01-01", f"{end}T23:00:00Z", "all")
     S = indicators(data["SPY"])
     spy = {}
     for i in range(200, len(S["c"])):
