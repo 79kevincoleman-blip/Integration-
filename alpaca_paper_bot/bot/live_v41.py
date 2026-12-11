@@ -30,7 +30,7 @@ import kim_live as KL
 import trailing as TR  # noqa: E402  (owner 2026-11-25: Kim-daily replaces v4.3 for NEW entries)
 from kim_backtest import UNIVERSE as KIM_UNI  # noqa: E402
 ENTRIES = "kim"
-KIM_PAUSED = False  # owner 2026-11-30 "Un pause Kim" (was paused 2026-11-27)
+KIM_PAUSED = True  # owner 2026-12-11: "Horrible needs to be better" - no new buys until undervalue rule passes backtest
 
 PAPER = "https://paper-api.alpaca.markets"
 DATA = "https://data.alpaca.markets"
