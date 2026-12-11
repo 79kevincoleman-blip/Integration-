@@ -170,6 +170,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-11 CLOSE: equity $94,315.27 (day -$156.83 vs 12-10 close marks; -5.68% since start vs SPY -1.46%). Cash $94,208.84.
   Only SKYD (manual, +$7.88). Kim paused, book empty. 15 Kim closed trades: 1 win, avg ~-0.53R.
 
+- 2026-12-11 owner "Y" -> PULLBACK-IN-UPTREND + buy-stop + walk-forward logistic P(win) (strategy/pullback_v1.json,
+  research/pullback_backtest.py): FAIL. 2019-now: PB_prob 976 tr -0.010R, -6.7%, DD 31%; PB_all -0.032R, -10.4%; SPY +215%.
+  30,240 setups avg +0.016R (coin flip); model calibration flat (pred 37->63% = actual 49->53%). Not live. results/2026-12-11_pullback_prob.md.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
