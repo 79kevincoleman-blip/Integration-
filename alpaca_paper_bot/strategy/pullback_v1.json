@@ -1,0 +1,57 @@
+{
+  "name": "Pullback-in-uptrend v1 (owner 2026-12-11: buy stocks going up, only after they prove they're turning up)",
+  "universe": {
+    "source": "strategy_v42.NAMES (S&P large caps), stocks only, no ETFs",
+    "min_price": 10,
+    "min_avg_dollar_volume_20d": 50000000
+  },
+  "market_filter": {
+    "spy_close_above_sma": 200,
+    "why": "Dips get bought when the whole market tide is rising; in a falling market dips keep falling"
+  },
+  "uptrend_filter": {
+    "close_above_sma200": true,
+    "sma50_above_sma200": true,
+    "max_pct_below_52w_high": 0.15,
+    "why": "Only stocks buyers already want: the existing buyers are what bring the price back"
+  },
+  "pullback_setup": {
+    "min_pct_below_20d_high": 0.05,
+    "min_atr_below_20d_high": 1.5,
+    "why": "A real dip (5%+ and 1.5x normal daily range), not noise"
+  },
+  "entry": {
+    "order": "BUY-STOP, day order, placed after the setup day's close",
+    "trigger": "setup day's high + 0.1 x ATR14",
+    "skip_if_open_above_trigger_by_atr": 0.5,
+    "why": "No buying at the open or on the way down. It only fills if buyers push price above yesterday's high; if the stock keeps falling it never fills and nothing is lost"
+  },
+  "stop": {
+    "initial": "lowest low of the last 3 days - 0.2 x ATR14 (set with the order)",
+    "max_risk_atr": 3.0
+  },
+  "exit": {
+    "half_at_R": 1.0,
+    "after_half": "stop to breakeven, then trail highest close - 2 x ATR14",
+    "max_days": 15,
+    "why": "Trades often reach +1R then fade: bank half there, let the rest run"
+  },
+  "probability_model": {
+    "type": "logistic regression, walk-forward (trained only on trades finished before each test year)",
+    "predicts": "P(trade ends with profit) for each setup",
+    "features": ["pullback_atr", "pullback_pct", "dist_sma200", "dist_52w_high", "rel_strength_63d_vs_spy",
+                 "sma50_slope_10d", "atr_pct", "rsi14", "volume_ratio_20d", "spy_dist_sma200", "spy_return_5d",
+                 "down_days_last5"],
+    "take_trade_if": "expected value = p x avg_win_R - (1 - p) x avg_loss_R >= 0.10 R",
+    "rank_when_full": "highest expected value first"
+  },
+  "risk": {
+    "risk_per_trade_pct_equity": 0.005,
+    "max_position_pct_equity": 0.10,
+    "max_positions": 10,
+    "max_new_per_day": 2,
+    "max_per_sector": 2,
+    "no_leverage": true
+  },
+  "costs": {"slippage_bps_per_side": 10}
+}

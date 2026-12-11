@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install numpy
       - run: python alpaca_paper_bot/research/$(python -c "import json;print(json.load(open('alpaca_paper_bot/research/request.json'))['script'])")
         env:
           RISK_CAP: ${{ vars.RISK_CAP_OVERRIDE || '0.02' }}
