@@ -141,6 +141,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-10 CLOSE: equity $94,472.10 (day -$3,014.24; SPY -2.9% today; -5.53% since start vs SPY -1.69% since 11-19). 12 open, all red
   except SKYD +$5; biggest: GILD -$538, DLTR -$517, JOBY -$479, SOFI -$422, SLV -$404. Closed R: -0.43,-1.00,+0.20,-0.70. Live 15/30.
 
+- 2026-12-11 owner "Horrible needs to be better": answers - SELL THE LOSERS NOW (all 11 Kim, keep SKYD manual green); only buy a
+  drop if UNDERVALUED (test 2y, auto-live on paper if pass). KIM_PAUSED=True (no new buys; exits still managed). 00:59 UTC: 11 GTC
+  stops cancelled (pending_cancel until open, still protective); market sells 403 (shares held) -> one-off task 09:31 ET re-sends sells.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
