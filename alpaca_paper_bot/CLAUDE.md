@@ -155,6 +155,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-11 09:30-09:35: ALL 11 KIM SOLD (owner): realized -3,992.55; R [-0.7, -0.37, -0.63, -0.51, -0.18, -0.06, -0.78, -0.4, -0.75, -0.58, -0.71]. Kim book now empty, PAUSED. Only SKYD (manual,
   trailing) open. Equity $94,314.37, cash $94,208.84. All Kim closed R: [-0.43, -1.0, 0.2, -0.7, -0.7, -0.37, -0.63, -0.51, -0.18, -0.06, -0.78, -0.4, -0.75, -0.58, -0.71].
 
+- 2026-12-11 10:02 hourly: no exits/signals/fills. Equity $94,315.12; 1 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
