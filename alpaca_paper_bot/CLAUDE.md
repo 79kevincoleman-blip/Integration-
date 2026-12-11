@@ -145,6 +145,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   drop if UNDERVALUED (test 2y, auto-live on paper if pass). KIM_PAUSED=True (no new buys; exits still managed). 00:59 UTC: 11 GTC
   stops cancelled (pending_cancel until open, still protective); market sells 403 (shares held) -> one-off task 09:31 ET re-sends sells.
 
+- 2026-12-11 UNDERVALUED test (P/E < own 5y median + FCF>0, SEC point-in-time, 2y): FAIL. Kim now +24.2% (303 tr, +0.139R,
+  DD 14.3%; yr1 +19.7%, yr2 +3.8%) vs Kim+value +17.1% (194 tr, +0.174R but +0.095R without one GME +15.4R, DD 20%); SPY +19.4%.
+  Not live. Kim stays PAUSED for buys. research/results/2026-12-11_kim_value.md.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
