@@ -149,6 +149,9 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   DD 14.3%; yr1 +19.7%, yr2 +3.8%) vs Kim+value +17.1% (194 tr, +0.174R but +0.095R without one GME +15.4R, DD 20%); SPY +19.4%.
   Not live. Kim stays PAUSED for buys. research/results/2026-12-11_kim_value.md.
 
+- 2026-12-11 08:15: overnight cancels completed; Kim re-placed stops, then cancelled; 11 MARKET SELLS queued for the 9:30 open
+  (all http 200). 09:31 task (trig_01YV2TW5YQ2FesPntEY2ZxTW) confirms fills. SKYD kept. Equity pre-market $94,597.94.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.

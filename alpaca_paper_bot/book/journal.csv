@@ -87,3 +87,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-10,13:02,hourly,none,,,,equity 94378.44; 12 positions; no exits/signals/fills
 2026-12-10,14:02,hourly,none,,,,equity 94052.85; 12 positions; no exits/signals/fills
 2026-12-10,15:02,hourly,none,,,,equity 94556.84; 12 positions; no exits/signals/fills
+2026-12-11,run-0815,ALL-KIM,kim,,,,,KIM PAUSED; protect stops re-placed then cancelled; owner 'sell the losers': 11 market sells queued for open (SOFI 620 MSTR 63 HOOD 76 COIN 36 GILD 70 AFRM 84 PLUG 2921 JOBY 1034 DLTR 46 INTU 44 SLV 242); equity 94597.94,,,,,
