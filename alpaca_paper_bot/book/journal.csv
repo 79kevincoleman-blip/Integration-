@@ -88,3 +88,14 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-10,14:02,hourly,none,,,,equity 94052.85; 12 positions; no exits/signals/fills
 2026-12-10,15:02,hourly,none,,,,equity 94556.84; 12 positions; no exits/signals/fills
 2026-12-11,run-0815,ALL-KIM,kim,,,,,KIM PAUSED; protect stops re-placed then cancelled; owner 'sell the losers': 11 market sells queued for open (SOFI 620 MSTR 63 HOOD 76 COIN 36 GILD 70 AFRM 84 PLUG 2921 JOBY 1034 DLTR 46 INTU 44 SLV 242); equity 94597.94,,,,,
+2026-12-11,exit-owner,SLV,kim,39.2440,38.47,,242,SOLD at open (owner 'sell the losers') entry 41.02 = -429.58 = -0.70R,,,,,
+2026-12-11,exit-owner,INTU,kim,275.8600,260.4,,44,SOLD at open (owner 'sell the losers') entry 285.02 = -403.12 = -0.37R,,,,,
+2026-12-11,exit-owner,DLTR,kim,145.6300,139.69,,46,SOLD at open (owner 'sell the losers') entry 155.83 = -469.20 = -0.63R,,,,,
+2026-12-11,exit-owner,JOBY,kim,3.5800,3.18,,1034,SOLD at open (owner 'sell the losers') entry 3.99 = -426.90 = -0.51R,,,,,
+2026-12-11,exit-owner,PLUG,kim,1.0900,0.81,,2921,SOLD at open (owner 'sell the losers') entry 1.15 = -175.26 = -0.18R,,,,,
+2026-12-11,exit-owner,AFRM,kim,62.8700,54.19,,84,SOLD at open (owner 'sell the losers') entry 63.45 = -48.90 = -0.06R,,,,,
+2026-12-11,exit-owner,GILD,kim,168.5734,166.17,,70,SOLD at open (owner 'sell the losers') entry 177.17 = -601.76 = -0.78R,,,,,
+2026-12-11,exit-owner,COIN,kim,99.2200,88.6,,36,SOLD at open (owner 'sell the losers') entry 106.19 = -250.92 = -0.40R,,,,,
+2026-12-11,exit-owner,HOOD,kim,67.8026,65.65,,76,SOLD at open (owner 'sell the losers') entry 74.11 = -479.58 = -0.75R,,,,,
+2026-12-11,exit-owner,MSTR,kim,63.1462,59.38,,63,SOLD at open (owner 'sell the losers') entry 68.44 = -333.51 = -0.58R,,,,,
+2026-12-11,exit-owner,SOFI,kim,12.7271,12.48,,620,SOLD at open (owner 'sell the losers') entry 13.33 = -373.82 = -0.71R,,,,,
