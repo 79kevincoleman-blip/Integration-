@@ -11,3 +11,16 @@ date,type,ticker,side,qty,price,stop,target,risk_usd,fees,pnl_usd,r_multiple,not
 2026-11-23,TRADE,TNMG,BUY,5,2.24,,,,0.00,,,MARKET order; no stop/target; no gate run (mcap ~$1.7M)
 2026-11-24,TRADE,NUVB,BUY,4,3.91,,,,0.00,,,MARKET order at the open; no stop/target; no gate run
 2026-11-24,TRADE,USDE,BUY,4,3.82,,,,0.00,,,MARKET order at the open; no stop/target; no gate run
+2026-12-07,TRADE,POAS,BUY,4,2.07,,,,0.00,,,MARKET order; no gate; mcap ~$3.4M fails penny limit
+2026-12-07,TRADE,EPRX,BUY,4,2.47,,,,0.00,,,MARKET order; no gate
+2026-12-07,TRADE,JEM,BUY,5,1.18,,,,0.00,,,MARKET order; no gate
+2026-12-08,TRADE,MARA,SELL,5,4.73,,,,0.01,-5.83,,stop-limit hit (cost 5.90)
+2026-12-08,TRADE,EPRX,SELL,4,2.89,,,,0.01,1.67,,MARKET sell
+2026-12-08,TRADE,JEM,SELL,5,0.72,,,,0.01,-2.31,,MARKET sell (-39%)
+2026-12-08,TRADE,TWG,BUY,5,2.86,,,,0.00,,,MARKET order; no gate
+2026-12-09,TRADE,SKYD,SELL,5,6.54,,,,0.01,-0.01,,limit 6.54 (cost 6.54)
+2026-12-10,TRADE,TWG,SELL,5,1.89,,,,0.01,-4.86,,stop 2.00 filled at open 1.89 (gap)
+2026-12-11,TRADE,USDE,SELL,4,4.24,,,,0.01,1.67,,limit 4.00 filled 4.24
+2026-12-11,TRADE,GOVX,BUY,5,2.72,,,,0.00,,,MARKET order; mcap ~$1.5M fails penny limit
+2026-12-11,TRADE,GOVX,BUY,5,2.73,,,,0.00,,,limit 2.80 after hours; GOVX now ~30% of account (cap 25%)
+,UNEXPLAINED,,,,,,,,,,,account value $158.11 on 12-02 -> $89.31 on 12-13; visible trade P/L since 12-07 ~ -$12; rest (NU, NUVB, TNMG, BGSF, CTVA, SLSR, GLND exits or a withdrawal) needs reconciling
