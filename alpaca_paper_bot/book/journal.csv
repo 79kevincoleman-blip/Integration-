@@ -108,3 +108,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-14,08:15,daily,trail,SKYD,,,equity 94316.21; 1 positions; SKYD trail 8.5->8.3%; Kim paused, no signals
 2026-12-14,10:02,hourly,none,,,,equity 94321.91; 1 positions; SKYD trail 8.3->7.9%; no exits/signals/fills
 2026-12-14,11:02,hourly,none,,,,equity 94324.84; 1 positions; SKYD trail 7.9->7.7%; no exits/signals/fills
+2026-12-14,12:02,hourly,none,,,,equity 94326.04; 1 positions; SKYD trail 7.7->7.6%; no exits/signals/fills
