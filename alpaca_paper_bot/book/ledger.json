@@ -1,136 +1,136 @@
 {
- "starting_equity": 100000.0,
- "cash": 100000.0,
- "equity_high": 100000.0,
- "day_start_equity": 100000.0,
- "risk_pct": 0.01,
- "next_id": 6,
- "proposals": [
-  {
-   "id": 1,
-   "date": "2026-11-12",
-   "symbol": "AMD",
-   "side": "BUY",
-   "entry_low": 565,
-   "entry_high": 570,
-   "condition": "after 9:45 ET and price > 560",
-   "stop": 553,
-   "target": 598,
-   "shares": 44,
-   "setup": "Relative strength vs NVDA CEO selloff",
-   "status": "expired_no_reply"
-  },
-  {
-   "id": 2,
-   "date": "2026-11-12",
-   "symbol": "AMD",
-   "side": "BUY",
-   "entry_low": 565,
-   "entry_high": 570,
-   "condition": "price > 560; valid until 11:50 ET",
-   "stop": 553,
-   "target": 598,
-   "shares": 44,
-   "setup": "Relative strength vs NVDA CEO selloff (reissue of #1, AMD 566.8 at 9:51)",
-   "status": "expired_no_reply"
-  },
-  {
-   "id": 3,
-   "date": "2026-11-16",
-   "symbol": "AMD",
-   "side": "BUY",
-   "entry_low": 521,
-   "entry_high": 523,
-   "condition": "void if trades below 517.40 before fill; valid until 11:50 ET",
-   "stop": 517.4,
-   "target": 532.0,
-   "shares": 47,
-   "setup": "Failed-breakdown reclaim: flushed to 502.22 (support 502.50), reclaimed Fri low 520 on 3.4M shares in 10 min",
-   "status": "expired_no_reply"
-  },
-  {
-   "id": 4,
-   "date": "2026-11-17",
-   "symbol": "SH (tracked as -1x SPY)",
-   "theme": "index-inverse",
-   "side": "BUY",
-   "entry_spy_zone": [
-    735,
-    742
-   ],
-   "stop_spy": 757.0,
-   "target_spy": 700.0,
-   "units": 27,
-   "setup": "Downtrend via inverse ETF: SPY 738 < 20d 756 < 50d 763; Nov 11 bounce failed at 759.8 near 20d MA",
-   "note": "NVDA earnings after close today: gap risk both ways",
-   "status": "expired_no_reply",
-   "expires": "15:30 ET"
-  }
- ],
- "positions": [],
- "closed": [],
- "version": "v2-swing",
- "mode": "auto",
- "orders": [
-  {
-   "id": 5,
-   "placed": "2026-11-18 08:25",
-   "symbol": "SH",
-   "theme": "index-inverse",
-   "trigger": "SPY trades 748-755 (bounce into 20d MA 756)",
-   "entry_ref_spy": 752.0,
-   "stop_spy": 761.0,
-   "target_spy": 734.0,
-   "sh_shares": 600,
-   "notional_usd": "~20000",
-   "risk_usd": "~240",
-   "setup": "Downtrend via inverse ETF: SPY < 20d(756) < 50d(763). Wait for relief bounce into 20d after NVDA beat, then fade.",
-   "expires": "2026-11-18 15:47",
-   "status": "cancelled_unfilled (SPY high 735.06 < 748)"
-  }
- ],
- "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
- "alpaca_paper": {
-  "as_of": "2026-12-11 close",
-  "equity": 94315.27,
-  "cash": 94208.84,
-  "day_pnl": -156.83,
-  "vs_start_pct": -5.68,
-  "strategy": "Kim PAUSED 12-11 (owner); all Kim positions sold; undervalued filter FAILED backtest",
-  "kim_positions": {},
-  "manual_positions": {
-   "SKYD": {
-    "qty": 15,
-    "entry": 6.57,
-    "stop": "trail 8.5%",
-    "upl": 7.88
-   }
-  },
-  "closed_trades": 15,
-  "kim_closed_trades": 13,
-  "spy_since_2026-11-19_pct": -1.46,
-  "open_positions": 1,
-  "live_entries": 15,
-  "closed_r": [
-   -0.43,
-   -1.0,
-   0.2,
-   -0.7,
-   -0.7,
-   -0.37,
-   -0.63,
-   -0.51,
-   -0.18,
-   -0.06,
-   -0.78,
-   -0.4,
-   -0.75,
-   -0.58,
-   -0.71
+  "starting_equity": 100000.0,
+  "cash": 100000.0,
+  "equity_high": 100000.0,
+  "day_start_equity": 100000.0,
+  "risk_pct": 0.01,
+  "next_id": 6,
+  "proposals": [
+    {
+      "id": 1,
+      "date": "2026-11-12",
+      "symbol": "AMD",
+      "side": "BUY",
+      "entry_low": 565,
+      "entry_high": 570,
+      "condition": "after 9:45 ET and price > 560",
+      "stop": 553,
+      "target": 598,
+      "shares": 44,
+      "setup": "Relative strength vs NVDA CEO selloff",
+      "status": "expired_no_reply"
+    },
+    {
+      "id": 2,
+      "date": "2026-11-12",
+      "symbol": "AMD",
+      "side": "BUY",
+      "entry_low": 565,
+      "entry_high": 570,
+      "condition": "price > 560; valid until 11:50 ET",
+      "stop": 553,
+      "target": 598,
+      "shares": 44,
+      "setup": "Relative strength vs NVDA CEO selloff (reissue of #1, AMD 566.8 at 9:51)",
+      "status": "expired_no_reply"
+    },
+    {
+      "id": 3,
+      "date": "2026-11-16",
+      "symbol": "AMD",
+      "side": "BUY",
+      "entry_low": 521,
+      "entry_high": 523,
+      "condition": "void if trades below 517.40 before fill; valid until 11:50 ET",
+      "stop": 517.4,
+      "target": 532.0,
+      "shares": 47,
+      "setup": "Failed-breakdown reclaim: flushed to 502.22 (support 502.50), reclaimed Fri low 520 on 3.4M shares in 10 min",
+      "status": "expired_no_reply"
+    },
+    {
+      "id": 4,
+      "date": "2026-11-17",
+      "symbol": "SH (tracked as -1x SPY)",
+      "theme": "index-inverse",
+      "side": "BUY",
+      "entry_spy_zone": [
+        735,
+        742
+      ],
+      "stop_spy": 757.0,
+      "target_spy": 700.0,
+      "units": 27,
+      "setup": "Downtrend via inverse ETF: SPY 738 < 20d 756 < 50d 763; Nov 11 bounce failed at 759.8 near 20d MA",
+      "note": "NVDA earnings after close today: gap risk both ways",
+      "status": "expired_no_reply",
+      "expires": "15:30 ET"
+    }
   ],
-  "manual_closed": {
-   "MARA": -4.62,
-   "TNMG": -14.25
+  "positions": [],
+  "closed": [],
+  "version": "v2-swing",
+  "mode": "auto",
+  "orders": [
+    {
+      "id": 5,
+      "placed": "2026-11-18 08:25",
+      "symbol": "SH",
+      "theme": "index-inverse",
+      "trigger": "SPY trades 748-755 (bounce into 20d MA 756)",
+      "entry_ref_spy": 752.0,
+      "stop_spy": 761.0,
+      "target_spy": 734.0,
+      "sh_shares": 600,
+      "notional_usd": "~20000",
+      "risk_usd": "~240",
+      "setup": "Downtrend via inverse ETF: SPY < 20d(756) < 50d(763). Wait for relief bounce into 20d after NVDA beat, then fade.",
+      "expires": "2026-11-18 15:47",
+      "status": "cancelled_unfilled (SPY high 735.06 < 748)"
+    }
+  ],
+  "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
+  "alpaca_paper": {
+    "as_of": "2026-12-14 close",
+    "equity": 94323.71,
+    "cash": 94207.31,
+    "day_pnl": 8.44,
+    "vs_start_pct": -5.68,
+    "strategy": "Kim PAUSED 12-11 (owner); all Kim positions sold; undervalued filter FAILED backtest",
+    "kim_positions": {},
+    "manual_positions": {
+      "SKYD": {
+        "qty": 15,
+        "entry": 6.57,
+        "stop": "trail 7.6%",
+        "upl": 17.85
+      }
+    },
+    "closed_trades": 15,
+    "kim_closed_trades": 13,
+    "spy_since_2026-11-19_pct": -2.59,
+    "open_positions": 1,
+    "live_entries": 15,
+    "closed_r": [
+      -0.43,
+      -1.0,
+      0.2,
+      -0.7,
+      -0.7,
+      -0.37,
+      -0.63,
+      -0.51,
+      -0.18,
+      -0.06,
+      -0.78,
+      -0.4,
+      -0.75,
+      -0.58,
+      -0.71
+    ],
+    "manual_closed": {
+      "MARA": -4.62,
+      "TNMG": -14.25
+    }
   }
- }
 }
