@@ -119,3 +119,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-15,13:02,hourly,none,,,,equity 94325.06; 1 positions; no exits/signals/fills
 2026-12-15,14:02,hourly,none,,,,equity 94324.54; 1 positions; no exits/signals/fills
 2026-12-15,15:02,hourly,none,,,,equity 94324.69; 1 positions; no exits/signals/fills
+2026-12-16,08:15,daily,none,,,,equity 94323.57; 1 positions; Kim paused, no signals
