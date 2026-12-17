@@ -91,11 +91,11 @@
   ],
   "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
   "alpaca_paper": {
-    "as_of": "2026-12-16 close",
-    "equity": 94321.31,
+    "as_of": "2026-12-17 close",
+    "equity": 94334.66,
     "cash": 94207.31,
-    "day_pnl": -3.45,
-    "vs_start_pct": -5.68,
+    "day_pnl": 13.35,
+    "vs_start_pct": -5.67,
     "strategy": "Kim PAUSED 12-11 (owner); all Kim positions sold; undervalued filter FAILED backtest",
     "kim_positions": {},
     "manual_positions": {
@@ -103,12 +103,12 @@
         "qty": 15,
         "entry": 6.57,
         "stop": "trail 7.6%",
-        "upl": 15.45
+        "upl": 28.8
       }
     },
     "closed_trades": 15,
     "kim_closed_trades": 13,
-    "spy_since_2026-11-19_pct": -2.75,
+    "spy_since_2026-11-19_pct": 0.45,
     "open_positions": 1,
     "live_entries": 15,
     "closed_r": [
