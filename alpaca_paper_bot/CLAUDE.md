@@ -247,6 +247,11 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-18 09:23 ET owner "Buy kep 10 shares": KEP (Korea Electric Power, NYSE) 10 sh MARKET day buy queued for the 9:30 open (http 200,
   client_id manual-KEP-20261218). Manual position: Kim leaves it alone except trailing stop management.
 
+- 2026-12-18 10:02 hourly: KEP FILLED 10 @ 9.78 (09:31). Owner: "Put a stop on kep. If it goes down 30% sell them. Keep until it reaches
+  its avg historical high." -> GTC STOP 6.85 (-30%, client_id hold-KEP-stop-20261218). trailing.py now SKIPS any position with a
+  'hold-' sell order (no auto-trail replacing owner exits). Target still to confirm with owner (avg yearly high 2016-26 = $16.26;
+  52w high $23.41; 10y high $28.37). Bridge has a new 'stop' action (fixed price GTC). Equity $94,337.16; 2 positions.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
