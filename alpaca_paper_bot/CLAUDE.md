@@ -252,6 +252,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   'hold-' sell order (no auto-trail replacing owner exits). Target still to confirm with owner (avg yearly high 2016-26 = $16.26;
   52w high $23.41; 10y high $28.37). Bridge has a new 'stop' action (fixed price GTC). Equity $94,337.16; 2 positions.
 
+- 2026-12-18 11:02 hourly: no exits/signals/fills. Equity $94,335.29; 2 positions (KEP -$0.05, stop 6.85; SKYD +$29).
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
