@@ -63,6 +63,11 @@ def run(req):
         o = {"symbol": req["symbol"], "qty": str(req["qty"]), "side": "sell", "type": "stop",
              "stop_price": str(req["stop"]), "time_in_force": "gtc", "client_order_id": req.get("client_id")}
         return call(PAPER, "POST", "/v2/orders", o)
+    if act == "trail":  # owner's manual position: GTC trailing stop (trail_price in $ or trail_percent)
+        o = {"symbol": req["symbol"], "qty": str(req["qty"]), "side": "sell", "type": "trailing_stop",
+             "time_in_force": "gtc", "client_order_id": req.get("client_id")}
+        o.update({"trail_price": str(req["trail_price"])} if req.get("trail_price") else {"trail_percent": str(req["trail_percent"])})
+        return call(PAPER, "POST", "/v2/orders", o)
     if act == "stop_atr":  # owner's manual positions: fixed GTC stop = last close - mult x ATR(14)
         from datetime import date, timedelta
         end = (date.today() - timedelta(days=1)).isoformat() + "T23:00:00Z"
