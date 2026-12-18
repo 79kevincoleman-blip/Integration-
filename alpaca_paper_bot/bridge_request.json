@@ -1,1 +1,1 @@
-[{"action":"account","nonce":"2026-12-17-1600"},{"action":"positions","nonce":"2026-12-17-1600"},{"action":"bars","symbol":"SPY","start":"2026-11-18","limit":40,"nonce":"2026-12-17-1600"}]
+[{"action":"asset","symbol":"KEP","nonce":"2026-12-18-kep"},{"action":"market","symbol":"KEP","qty":10,"side":"buy","client_id":"manual-KEP-20261218","nonce":"2026-12-18-kep"}]
