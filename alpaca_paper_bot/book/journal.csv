@@ -140,3 +140,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-18,12:02,hourly,none,,,,equity 94334.79; 2 positions; no exits/signals/fills
 2026-12-18,13:02,hourly,none,,,,equity 94333.54; 2 positions; no exits/signals/fills
 2026-12-18,14:02,hourly,none,,,,equity 94333.59; 2 positions; no exits/signals/fills
+2026-12-18,14:20,manual,sell,SKYD,6.57,,15 sh sold @ 8.36 market (owner "Sell sky d"); trailing stop cancelled first; +26.85 (+27.2%)

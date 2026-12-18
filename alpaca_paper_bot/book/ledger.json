@@ -99,11 +99,11 @@
     "strategy": "Kim PAUSED 12-11 (owner); all Kim positions sold; undervalued filter FAILED backtest",
     "kim_positions": {},
     "manual_positions": {
-      "SKYD": {
-        "qty": 15,
-        "entry": 6.57,
-        "stop": "trail 7.6%",
-        "upl": 28.8
+      "KEP": {
+        "qty": 10,
+        "entry": 9.78,
+        "stop": 6.85,
+        "target": "pending owner"
       }
     },
     "closed_trades": 15,
@@ -130,7 +130,8 @@
     ],
     "manual_closed": {
       "MARA": -4.62,
-      "TNMG": -14.25
+      "TNMG": -14.25,
+      "SKYD": 26.85
     }
   }
 }
