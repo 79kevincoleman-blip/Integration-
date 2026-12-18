@@ -138,3 +138,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-18,10:02,hourly,fill,KEP,9.78,6.85,10 sh filled @ 9.78 (owner manual); GTC stop 6.85 (-30%) hold-KEP-stop; equity 94337.16
 2026-12-18,11:02,hourly,none,,,,equity 94335.29; 2 positions; no exits/signals/fills
 2026-12-18,12:02,hourly,none,,,,equity 94334.79; 2 positions; no exits/signals/fills
+2026-12-18,13:02,hourly,none,,,,equity 94333.54; 2 positions; no exits/signals/fills
