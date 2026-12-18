@@ -258,6 +258,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 
 - 2026-12-18 13:02 hourly: no exits/signals/fills. Equity $94,333.54; 2 positions (KEP -$0.15, stop 6.85; SKYD +$28).
 
+- 2026-12-18 14:02 hourly: no exits/signals/fills. Equity $94,333.59; 2 positions (KEP +$0.20, stop 6.85; SKYD +$28).
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
