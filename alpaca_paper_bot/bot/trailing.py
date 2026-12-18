@@ -31,6 +31,8 @@ def apply(api, PAPER, data, positions, skip, today, dry_run, log):
         if sym in skip:
             continue
         mine = [o for o in oo if o["symbol"] == sym and o["side"] == "sell"]
+        if any((o.get("client_order_id") or "").startswith("hold-") for o in mine):
+            continue  # owner-pinned exit (e.g. KEP 2026-12-18: fixed -30% stop, hold to target) - never replaced by a trail
         legs = mine + [l for o in mine for l in (o.get("legs") or [])]
         b = [x for x in data.get(sym) or [] if x["d"] < today]
         a = atr14(b)

@@ -1,1 +1,1 @@
-[{"action":"positions","nonce":"2026-12-18-1002"},{"action":"orders","status":"closed","nonce":"2026-12-18-1002"}]
+[{"action":"stop","symbol":"KEP","qty":10,"stop":6.85,"client_id":"hold-KEP-stop-20261218","nonce":"2026-12-18-kepstop"},{"action":"orders","status":"open","nonce":"2026-12-18-kepstop"}]

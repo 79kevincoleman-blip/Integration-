@@ -59,6 +59,10 @@ def run(req):
         o = {"symbol": req["symbol"], "qty": str(req["qty"]), "side": req.get("side", "buy"), "type": "market",
              "time_in_force": "day", "client_order_id": req.get("client_id")}
         return call(PAPER, "POST", "/v2/orders", o)
+    if act == "stop":  # owner's manual position: fixed GTC stop at an exact price
+        o = {"symbol": req["symbol"], "qty": str(req["qty"]), "side": "sell", "type": "stop",
+             "stop_price": str(req["stop"]), "time_in_force": "gtc", "client_order_id": req.get("client_id")}
+        return call(PAPER, "POST", "/v2/orders", o)
     if act == "stop_atr":  # owner's manual positions: fixed GTC stop = last close - mult x ATR(14)
         from datetime import date, timedelta
         end = (date.today() - timedelta(days=1)).isoformat() + "T23:00:00Z"
