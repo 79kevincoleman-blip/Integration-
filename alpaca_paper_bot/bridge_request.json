@@ -1,1 +1,1 @@
-[{"action":"positions","nonce":"2026-12-18-kep2"},{"action":"orders","status":"open","nonce":"2026-12-18-kep2"},{"action":"bars","symbol":"KEP","tf":"1Month","start":"2016-01-01","limit":200,"nonce":"2026-12-18-kep2"}]
+[{"action":"positions","nonce":"2026-12-18-1002"},{"action":"orders","status":"closed","nonce":"2026-12-18-1002"}]
