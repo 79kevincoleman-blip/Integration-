@@ -1,1 +1,1 @@
-[{"action":"cancel","order_id":"2962453b-938d-439e-b4eb-57e3ce564af1","nonce":"2026-12-18-keptrail"},{"action":"trail","symbol":"KEP","qty":10,"trail_price":0.80,"client_id":"hold-KEP-trail-20261218","nonce":"2026-12-18-keptrail"},{"action":"orders","status":"open","nonce":"2026-12-18-keptrail"}]
+[{"action":"orders","status":"open","nonce":"2026-12-18-kepcheck"}]
