@@ -267,6 +267,8 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
   $0.80 (client_id hold-KEP-trail-20261218), started at 9.015 under hwm 9.815; rises with price, never drops. Replaces the
   "hold to avg historical high" target. Only open order: KEP trail. Bridge has a new 'trail' action.
 
+- 2026-12-18 15:02 hourly: - 2026-12-18 15:02 hourly: no exits/signals/fills. Equity $94,333.13; 1 position (KEP +$0.42, $0.80 trailing stop).
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
