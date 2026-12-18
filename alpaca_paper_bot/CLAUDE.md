@@ -244,6 +244,9 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 
 - 2026-12-18 08:15 run: Kim paused, no entries/exits. Equity $94,334.59; 1 position (SKYD).
 
+- 2026-12-18 09:23 ET owner "Buy kep 10 shares": KEP (Korea Electric Power, NYSE) 10 sh MARKET day buy queued for the 9:30 open (http 200,
+  client_id manual-KEP-20261218). Manual position: Kim leaves it alone except trailing stop management.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.
