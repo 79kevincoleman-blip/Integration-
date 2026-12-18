@@ -263,6 +263,10 @@ Owner: repo 79kevincoleman-blip/Integration-, branch claude/webull-paper-trading
 - 2026-12-18 14:20 ET owner "Sell sky d": SKYD trailing stop cancelled (204), 15 sh SOLD @ 8.36 market (entry 6.57) = +$26.85.
   Only KEP open (10 @ 9.78, stop 6.85, target pending owner).
 
+- 2026-12-18 owner "Make the stop at 9:00 ... let it keep going up ... trailing stop": KEP 6.85 fixed stop CANCELLED; GTC TRAILING STOP
+  $0.80 (client_id hold-KEP-trail-20261218), started at 9.015 under hwm 9.815; rises with price, never drops. Replaces the
+  "hold to avg historical high" target. Only open order: KEP trail. Bridge has a new 'trail' action.
+
 ## Gotchas
 - Root-level files (alpaca_client.py, risk.py, config.py, ...) are the owner's Oct-2026 uploads - left untouched.
 - Workflows run only from this branch (push trigger). Secret may be ALPACA_SECRET; workflow accepts both.

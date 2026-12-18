@@ -102,8 +102,8 @@
       "KEP": {
         "qty": 10,
         "entry": 9.78,
-        "stop": 6.85,
-        "target": "pending owner"
+        "stop": "trailing $0.80 (started 9.015, hwm 9.815)",
+        "target": "none - trailing stop exits"
       }
     },
     "closed_trades": 15,
