@@ -1,1 +1,1 @@
-[{"action":"orders","status":"open","nonce":"2026-12-18-skyd1"}]
+[{"action":"cancel","order_id":"6c93f728-7a41-4485-ac24-7660d3d27910","nonce":"2026-12-18-skyd2"},{"action":"market","symbol":"SKYD","qty":15,"side":"sell","client_id":"manual-SKYD-sell-20261218","nonce":"2026-12-18-skyd2"}]
