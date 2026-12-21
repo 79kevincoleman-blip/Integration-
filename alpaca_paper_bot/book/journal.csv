@@ -148,3 +148,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-21,11:02,hourly,none,,,,hourly 11:02: no exits/signals/fills; KEP 10.055 (+2.75); equity 94335.44
 2026-12-21,12:02,hourly,none,,,,hourly 12:02: no exits/signals/fills; KEP 10.03 (+2.50); equity 94335.19
 2026-12-21,13:02,hourly,none,,,,hourly 13:02: no exits/signals/fills; KEP 10.065 (+2.85); equity 94335.54
+2026-12-21,14:02,hourly,none,,,,hourly 14:02: no exits/signals/fills; KEP 10.075 (+2.95); equity 94335.64
