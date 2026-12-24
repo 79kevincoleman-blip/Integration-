@@ -161,3 +161,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-23,10:02,hourly,none,,,,hourly 10:02: no exits/signals/fills; KEP 10.10 (+3.20), trail stop >=9.41; equity 94335.89
 2026-12-23,11:02,hourly,none,,,,hourly 11:02: no exits/signals/fills; KEP 10.075 (+2.95), trail stop >=9.41; equity 94335.64
 2026-12-23,11:30,hourly,none,,,,owner: Pause -> hourly checks paused (trigger disabled); 08:15 + 16:00 recap still run; KEP trail stop lives on Alpaca
+2026-12-24,08:15,hourly,none,,,,daily 08:15: Kim paused, no entries/exits; KEP held (trail stop 9.41); equity 94336.40
