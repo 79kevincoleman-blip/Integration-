@@ -91,8 +91,8 @@
   ],
   "venue": "alpaca-paper (6GSX) via GitHub Actions bridge",
   "alpaca_paper": {
-    "as_of": "2026-12-28 close",
-    "equity": 94335.59,
+    "as_of": "2026-12-29 close",
+    "equity": 94336.19,
     "cash": 94234.89,
     "day_pnl": 13.35,
     "vs_start_pct": -5.67,
@@ -102,7 +102,7 @@
       "KEP": {
         "qty": 10,
         "entry": 9.78,
-        "stop": "trailing $0.80 (now 9.41, hwm 10.21)",
+        "stop": "trailing $0.80 (now 9.475, hwm 10.275)",
         "target": "none - trailing stop exits"
       }
     },
