@@ -165,3 +165,4 @@ date,id,symbol,setup,entry,stop,target,shares,reason,exit,exit_reason,pnl,r_mult
 2026-12-28,08:15,hourly,none,,,,daily 08:15: Kim paused, no entries/exits; KEP held (trail stop 9.41); equity 94335.68
 2026-12-29,08:15,hourly,none,,,,daily 08:15: Kim paused, no entries/exits; KEP held (trail stop 9.41); equity 94336.94
 2026-12-30,08:15,hourly,none,,,,daily 08:15: Kim paused, no entries/exits; KEP held (trail stop 9.475); equity 94336.29
+2026-12-31,08:15,hourly,none,,,,daily 08:15: Kim paused, no entries/exits; KEP held (trail stop 9.475); equity 94334.29
